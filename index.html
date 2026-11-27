@@ -1,0 +1,1973 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>金華國中115-二段複習內容【包括[英文翰林版課本（U3~R2）] + {英劇公演[未來視窗（11月-U7~U9）] }】</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --glass-bg: rgba(255, 255, 255, 0.72);
+            --glass-border: rgba(255, 255, 255, 0.55);
+            --glass-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.12);
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', 'Noto Sans TC', sans-serif;
+            background: linear-gradient(135deg, #e0c3fc 0%, #8ec5fc 35%, #a1c4fd 70%, #c2e9fb 100%);
+            background-attachment: fixed;
+            min-height: 100vh;
+            color: #1e293b;
+            overflow-x: hidden;
+        }
+
+        /* 動態背景光暈 */
+        .bg-orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(80px);
+            z-index: -1;
+            animation: floatOrb 14s infinite alternate ease-in-out;
+            pointer-events: none;
+        }
+        .orb-1 { width: 420px; height: 420px; background: rgba(167, 139, 250, 0.45); top: -80px; left: -100px; }
+        .orb-2 { width: 380px; height: 380px; background: rgba(56, 189, 248, 0.4); bottom: -60px; right: -80px; animation-delay: -5s; }
+        .orb-3 { width: 300px; height: 300px; background: rgba(244, 114, 182, 0.35); top: 45%; left: 40%; animation-delay: -9s; }
+
+        @keyframes floatOrb {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(40px, -35px) scale(1.12); }
+        }
+
+        /* Glassmorphism 核心樣式 */
+        .glass-panel {
+            background: var(--glass-bg);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--glass-shadow);
+            border-radius: 1.5rem;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.65);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.7);
+            box-shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+            border-radius: 1.25rem;
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .glass-card:hover {
+            transform: translateY(-3px);
+            background: rgba(255, 255, 255, 0.85);
+            box-shadow: 0 12px 28px rgba(31, 38, 135, 0.14);
+        }
+
+        /* 選項與按鈕亮起效果 */
+        .select-chip {
+            background: rgba(255, 255, 255, 0.65);
+            border: 1.5px solid rgba(203, 213, 225, 0.8);
+            color: #334155;
+            transition: all 0.2s ease;
+        }
+        .select-chip:hover {
+            background: rgba(255, 255, 255, 0.92);
+            border-color: #6366f1;
+        }
+        .select-chip.active {
+            background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+            color: #ffffff;
+            border-color: transparent;
+            box-shadow: 0 6px 18px rgba(99, 102, 241, 0.4);
+            transform: translateY(-1px);
+        }
+
+        /* 100分金色榮譽卡片 */
+        .gold-honor-card {
+            background: linear-gradient(135deg, #fef08a 0%, #fde047 35%, #f59e0b 100%);
+            border: 2px solid #fffbeb;
+            box-shadow: 0 15px 40px rgba(245, 158, 11, 0.45);
+            animation: pulseGold 2.5s infinite alternate;
+        }
+
+        @keyframes pulseGold {
+            0% { box-shadow: 0 10px 30px rgba(245, 158, 11, 0.35); }
+            100% { box-shadow: 0 20px 50px rgba(245, 158, 11, 0.65); }
+        }
+
+        /* 自訂捲軸 */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: rgba(255,255,255,0.2); border-radius: 10px; }
+        ::-webkit-scrollbar-thumb { background: rgba(99, 102, 241, 0.45); border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: rgba(99, 102, 241, 0.7); }
+    </style>
+</head>
+<body class="antialiased selection:bg-indigo-500 selection:text-white">
+    <!-- 背景光暈 -->
+    <div class="bg-orb orb-1"></div>
+    <div class="bg-orb orb-2"></div>
+    <div class="bg-orb orb-3"></div>
+
+    <!-- 全域通知 Toast -->
+    <div id="toast-container" class="fixed top-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+    <!-- 頂部導覽列 -->
+    <header class="sticky top-0 z-40 px-3 sm:px-6 pt-3">
+        <div class="max-w-6xl mx-auto glass-panel px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0 flex-1">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-purple-600 flex items-center justify-center text-white font-black text-lg shadow-md shrink-0">
+                    金華
+                </div>
+                <div class="min-w-0">
+                    <h1 class="text-sm sm:text-base md:text-lg font-extrabold text-slate-800 leading-snug break-words">
+                        金華國中115-二段複習內容【包括[英文翰林版課本（U3~R2）] + {英劇公演[未來視窗（11月-U7~U9）] }】
+                    </h1>
+                    <div class="flex items-center gap-2 text-xs text-slate-600 mt-0.5">
+                        <span id="cloud-status-badge" class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-white/70 font-medium">
+                            <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+                            雲端連線初始化中...
+                        </span>
+                        <span id="current-user-tag" class="hidden sm:inline-block font-semibold text-indigo-700"></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-2 shrink-0">
+                <button onclick="switchView('setup')" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white/80 hover:bg-white text-slate-700 shadow-sm transition flex items-center gap-1.5">
+                    <span>🏠</span><span class="hidden sm:inline">選課首頁</span>
+                </button>
+                <button onclick="switchView('study')" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-bold bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 shadow-sm transition flex items-center gap-1.5">
+                    <span>📖</span><span>單字與課文館</span>
+                </button>
+                <button onclick="openTeacherModal()" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-800 hover:bg-slate-900 text-white shadow-sm transition flex items-center gap-1.5">
+                    <span>🔐</span><span class="hidden sm:inline">教師後台</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- 主內容區 -->
+    <main class="max-w-6xl mx-auto px-3 sm:px-6 py-6 sm:py-8">
+
+        <!-- ==================== 視圖 1：兩階段入口與選課流程 ==================== -->
+        <section id="view-setup" class="space-y-6">
+            <!-- 步驟指示器 -->
+            <div class="glass-panel p-4 sm:p-5 flex items-center justify-center gap-4 sm:gap-8">
+                <button onclick="goToStep(1)" id="step-indicator-1" class="flex items-center gap-2.5 font-extrabold text-sm sm:text-base text-indigo-700 transition">
+                    <span class="w-8 h-8 rounded-full bg-indigo-600 text-white flex items-center justify-center shadow">1</span>
+                    <span>Step 1 個人資料</span>
+                </button>
+                <div class="w-8 sm:w-16 h-1 rounded-full bg-slate-300/80"></div>
+                <button onclick="goToStep(2)" id="step-indicator-2" class="flex items-center gap-2.5 font-bold text-sm sm:text-base text-slate-500 transition">
+                    <span class="w-8 h-8 rounded-full bg-slate-200 text-slate-600 flex items-center justify-center">2</span>
+                    <span>Step 2 課程與模式選擇</span>
+                </button>
+            </div>
+
+            <!-- Step 1 個人資料面板 -->
+            <div id="step-1-panel" class="glass-panel p-6 sm:p-8 max-w-2xl mx-auto space-y-6">
+                <div class="border-b border-slate-200/70 pb-4">
+                    <h2 class="text-xl sm:text-2xl font-black text-slate-800 flex items-center gap-2">
+                        <span>👤</span> Step 1：填寫考生個人資料
+                    </h2>
+                    <p class="text-sm text-slate-600 mt-1">請輸入真實姓名與學歷年級，系統將自動為您建立專屬複習檔案。</p>
+                </div>
+
+                <div class="space-y-5">
+                    <div>
+                        <label class="block text-sm font-bold text-slate-700 mb-2">學生姓名 <span class="text-rose-500">*</span></label>
+                        <input type="text" id="student-name" placeholder="請輸入您的姓名（例：王小明）"
+                               class="w-full px-4 py-3.5 rounded-xl bg-white/85 border border-slate-300 focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/20 outline-none font-medium text-slate-800 transition">
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-bold text-slate-700 mb-2">① 學歷 / 身分層級 <span class="text-rose-500">*</span></label>
+                            <select id="education-level" onchange="handleEducationChange()"
+                                    class="w-full px-4 py-3.5 rounded-xl bg-white/85 border border-slate-300 focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/20 outline-none font-bold text-slate-800 transition cursor-pointer">
+                                <option value="幼稚園">幼稚園</option>
+                                <option value="國小">國小</option>
+                                <option value="國中" selected>國中</option>
+                                <option value="高中">高中</option>
+                                <option value="大學">大學</option>
+                                <option value="大學畢業(不是老師)">大學畢業(不是老師)</option>
+                                <option value="老師">老師</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-bold text-slate-700 mb-2">② 年級 / 細分身分 <span class="text-rose-500">*</span></label>
+                <!-- 課程範圍選擇（獨立精準單元按鈕） -->
+                <div class="space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <label class="text-base font-extrabold text-slate-800">1. 選擇複習單元範圍</label>
+                        <span id="selected-unit-badge" class="text-xs font-bold px-3 py-1 rounded-full bg-indigo-100 text-indigo-700">目前選擇：二段全範圍總複習 (課本 U3~R2 + 英劇 U7~U9)</span>
+                    </div>
+
+                    <!-- 翰林課本 & 英劇公演 獨立單元選擇區 -->
+                    <div class="p-4 rounded-2xl bg-white/55 border border-white/80 space-y-4">
+                        <div class="space-y-2">
+                            <div class="text-xs font-extrabold text-sky-700 uppercase tracking-wider">📘 英文翰林版課本（U3~U4 / R2）</div>
+                            <div class="flex flex-wrap gap-2">
+                                <button type="button" onclick="selectUnit('U3')" data-unit="U3" class="unit-btn select-chip px-4 py-2.5 rounded-xl text-sm font-bold">U3</button>
+                                <button type="button" onclick="selectUnit('U4')" data-unit="U4" class="unit-btn select-chip px-4 py-2.5 rounded-xl text-sm font-bold">U4</button>
+                                <button type="button" onclick="selectUnit('U3~U4')" data-unit="U3~U4" class="unit-btn select-chip px-4 py-2.5 rounded-xl text-sm font-bold">U3~U4</button>
+                                <button type="button" onclick="selectUnit('R2')" data-unit="R2" class="unit-btn select-chip px-4 py-2.5 rounded-xl text-sm font-bold">R2 複習</button>
+                            </div>
+                        </div>
+
+                        <div class="space-y-2 pt-2 border-t border-slate-200/60">
+                            <div class="text-xs font-extrabold text-purple-700 uppercase tracking-wider">🎭 英劇公演［未來視窗（11月-U7~U9）］</div>
+                            <div class="flex flex-wrap gap-2">
+                                <button type="button" onclick="selectUnit('U7')" data-unit="U7" class="unit-btn select-chip px-4 py-2.5 rounded-xl text-sm font-bold">英劇 U7</button>
+                                <button type="button" onclick="selectUnit('U8')" data-unit="U8" class="unit-btn select-chip px-4 py-2.5 rounded-xl text-sm font-bold">英劇 U8</button>
+                                <button type="button" onclick="selectUnit('U9')" data-unit="U9" class="unit-btn select-chip px-4 py-2.5 rounded-xl text-sm font-bold">英劇 U9</button>
+                                <button type="button" onclick="selectUnit('U7~U9')" data-unit="U7~U9" class="unit-btn select-chip px-4 py-2.5 rounded-xl text-sm font-bold">英劇 U7~U9</button>
+                            </div>
+                        </div>
+
+                        <div class="pt-2 border-t border-slate-200/60 flex flex-wrap gap-2">
+                            <button type="button" onclick="selectUnit('ALL_EXAM')" data-unit="ALL_EXAM" class="unit-btn select-chip active px-4 py-2.5 rounded-xl text-sm font-extrabold">🔥 二段全範圍總複習 (U3~R2 + 英劇U7~U9)</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 題數與題型選擇 -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- 題數選擇 -->
+                    <div class="space-y-2.5">
+                        <label class="block text-base font-extrabold text-slate-800">2. 測驗題數選擇</label>
+                        <div class="grid grid-cols-2 gap-3">
+                            <button type="button" id="btn-count-10" onclick="setQuestionCount(10)" class="select-chip active py-3.5 px-4 rounded-xl font-extrabold text-sm sm:text-base flex items-center justify-center gap-2">
+                                <span>⚡</span> 10 題精華測驗
+                            </button>
+                            <button type="button" id="btn-count-all" onclick="setQuestionCount('all')" class="select-chip py-3.5 px-4 rounded-xl font-extrabold text-sm sm:text-base flex items-center justify-center gap-2">
+                                <span>🏆</span> 全部題庫挑戰
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 題型選擇 -->
+                    <div class="space-y-2.5">
+                        <label class="block text-base font-extrabold text-slate-800">3. 題型模式選擇</label>
+                        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2">
+                            <button type="button" id="btn-type-mixed" onclick="setQuestionType('mixed')" class="select-chip active py-3 px-2 rounded-xl font-bold text-xs sm:text-sm">
+                                🎲 混合題型
+                            </button>
+                            <button type="button" id="btn-type-cloze" onclick="setQuestionType('cloze')" class="select-chip py-3 px-2 rounded-xl font-bold text-xs sm:text-sm">
+                                ✍️ 例句填空
+                            </button>
+                            <button type="button" id="btn-type-en2zh" onclick="setQuestionType('en2zh')" class="select-chip py-3 px-2 rounded-xl font-bold text-xs sm:text-sm">
+                                🔤 英翻中
+                            </button>
+                            <button type="button" id="btn-type-zh2en" onclick="setQuestionType('zh2en')" class="select-chip py-3 px-2 rounded-xl font-bold text-xs sm:text-sm">
+                                🇹🇼 中翻英
+                            </button>
+                            <button type="button" id="btn-type-listening" onclick="setQuestionType('listening')" class="select-chip py-3 px-2 rounded-xl font-bold text-xs sm:text-sm col-span-2 sm:col-span-1">
+                                🎧 聽力測驗
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 語音朗讀速度設定（一般/原始速度 x1，可自訂 x0.5 ~ x4） -->
+                <div class="p-4 sm:p-5 rounded-2xl bg-white/60 border border-white space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                            <div class="font-extrabold text-slate-800 text-sm sm:text-base flex items-center gap-2">
+                                <span>🎚️</span> 4. 語音朗讀速度設定
+                            </div>
+                            <p class="text-xs text-slate-600 mt-0.5">一般／原始速度為 <strong>x1</strong>，可點選快速倍率或自行輸入（最低 <strong>x0.5</strong>，最高 <strong>x4</strong>）。</p>
+                        </div>
+                        <button type="button" onclick="testSpeechSpeed()" class="px-3.5 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 font-bold text-xs sm:text-sm transition flex items-center gap-1.5">
+                            <span>🔊</span> 試聽目前語速 (<span id="speed-badge-display">x1</span>)
+                        </button>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button type="button" onclick="setSpeechRate(0.5)" data-speed="0.5" class="speed-chip select-chip px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold">x0.5</button>
+                        <button type="button" onclick="setSpeechRate(0.75)" data-speed="0.75" class="speed-chip select-chip px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold">x0.75</button>
+                        <button type="button" onclick="setSpeechRate(1)" data-speed="1" class="speed-chip select-chip active px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold">x1 (原始)</button>
+                        <button type="button" onclick="setSpeechRate(1.5)" data-speed="1.5" class="speed-chip select-chip px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold">x1.5</button>
+                        <button type="button" onclick="setSpeechRate(2)" data-speed="2" class="speed-chip select-chip px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold">x2</button>
+                        <button type="button" onclick="setSpeechRate(3)" data-speed="3" class="speed-chip select-chip px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold">x3</button>
+                        <button type="button" onclick="setSpeechRate(4)" data-speed="4" class="speed-chip select-chip px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold">x4</button>
+
+                        <div class="flex items-center gap-1.5 ml-auto bg-white/90 px-3 py-1.5 rounded-xl border border-slate-300 focus-within:border-indigo-500 focus-within:ring-2 focus-within:ring-indigo-500/20">
+                            <span class="text-xs font-extrabold text-slate-600">自訂速度 x</span>
+                            <input type="number" id="custom-speed-input" min="0.5" max="4" step="0.1" value="1"
+                                   onchange="handleCustomSpeedInput(this.value)"
+                                   class="w-16 text-center font-black text-sm text-indigo-700 bg-transparent outline-none">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 即時顯示答案切換開關 -->
+                <div class="p-4 rounded-2xl bg-white/60 border border-white flex items-center justify-between gap-4">
+                    <div>
+                        <div class="font-extrabold text-slate-800 text-sm sm:text-base flex items-center gap-2">
+                            <span>💡</span> 即時顯示答案與解析
+                        </div>
+                        <p class="text-xs text-slate-600 mt-0.5">開啟後，每作答一題立即顯示是否答對、正確選項與完整例句翻譯。</p>
+                    </div>
+                    <label class="relative inline-flex items-center cursor-pointer shrink-0">
+                        <input type="checkbox" id="instant-feedback-toggle" checked class="sr-only peer">
+                        <div class="w-14 h-8 bg-slate-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[4px] after:left-[4px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-6 after:w-6 after:transition-all peer-checked:bg-indigo-600 shadow-inner"></div>
+                    </label>
+                </div>
+
+                <!-- 行動按鈕區 -->
+                <div class="pt-2 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <button type="button" onclick="switchView('study')" class="py-4 px-6 rounded-xl bg-white/90 hover:bg-white text-indigo-700 border-2 border-indigo-200 font-extrabold text-base shadow-sm transition flex items-center justify-center gap-2">
+                        <span>📖</span> 先進入「單字與課文學習館」複習
+                    </button>
+                    <button type="button" onclick="startQuiz()" class="py-4 px-6 rounded-xl bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 hover:opacity-95 text-white font-black text-base sm:text-lg shadow-xl shadow-indigo-500/30 transition transform active:scale-[0.99] flex items-center justify-center gap-2">
+                        <span>🚀</span> 立即開始二段挑戰測驗
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 視圖 2：單字與課文學習館 ==================== -->
+        <section id="view-study" class="hidden space-y-6">
+            <div class="glass-panel p-5 sm:p-6 space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-4">
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-black text-slate-800 flex items-center gap-2">
+                            <span>📚</span> 單字與課文精華學習館
+                        </h2>
+                        <p class="text-xs sm:text-sm text-slate-600 mt-1">點擊喇叭圖示可聆聽標準英語發音，支援關鍵字即時搜尋與單元過濾。</p>
+                    </div>
+                    <button onclick="startQuiz()" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 text-white font-extrabold text-sm shadow-md hover:opacity-95 transition">
+                        開始測驗挑戰 ➔
+                    </button>
+                </div>
+
+                <!-- 搜尋與篩選列 -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
+                    <div class="sm:col-span-2 relative">
+                        <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400">🔍</span>
+                        <input type="text" id="study-search-input" oninput="renderStudyCards()" placeholder="搜尋英文單字、中文解釋或例句關鍵字..."
+                               class="w-full pl-10 pr-4 py-3 rounded-xl bg-white/85 border border-slate-200 focus:border-indigo-500 outline-none text-sm font-medium">
+                    </div>
+                    <select id="study-unit-filter" onchange="renderStudyCards()" class="px-4 py-3 rounded-xl bg-white/85 border border-slate-200 font-bold text-sm text-slate-700 outline-none">
+                        <option value="ALL">全部單元 (U3~R2 + 英劇U7~U9)</option>
+                        <option value="U3">翰林課本 U3 (對話與閱讀)</option>
+                        <option value="U4">翰林課本 U4 (職業與IU故事)</option>
+                        <option value="R2">翰林課本 R2 (二段文法與片語總匯)</option>
+                        <option value="U7">英劇公演 U7 (洗衣標示與日常)</option>
+                        <option value="U8">英劇公演 U8 (海洋生態與比較級)</option>
+                        <option value="U9">英劇公演 U9 (旅遊景點與副詞)</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- 課文重點導讀摺疊區（來自圖一至圖十課本對話與閱讀） -->
+            <div class="glass-panel p-5 sm:p-6 space-y-4">
+                <div class="flex items-center justify-between cursor-pointer" onclick="toggleReadingSection()">
+                    <h3 class="text-lg font-extrabold text-slate-800 flex items-center gap-2">
+                        <span>📜</span> 翰林版課本 U3~U4 課文與對話精華（點擊展開/收合）
+                    </h3>
+                    <span id="reading-toggle-icon" class="text-indigo-600 font-bold text-sm">▼ 收合</span>
+                </div>
+                <div id="reading-passages-container" class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
+                    <!-- 由 JS 動態渲染課本 U3-1, U3-2, U4-1, U4-2 課文 -->
+                </div>
+            </div>
+
+            <!-- 單字卡片網格 -->
+            <div id="study-cards-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                <!-- 由 JS 動態渲染 -->
+            </div>
+        </section>
+
+        <!-- ==================== 視圖 3：測驗挑戰區 ==================== -->
+        <section id="view-quiz" class="hidden max-w-3xl mx-auto space-y-6">
+            <!-- 頂部進度條與狀態 -->
+            <div class="glass-panel p-4 sm:p-5 space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm font-extrabold text-slate-700">
+                    <span id="quiz-progress-text">第 1 / 10 題</span>
+                    <span id="quiz-unit-tag" class="px-2.5 py-1 rounded-lg bg-indigo-100 text-indigo-700">範圍：二段全範圍</span>
+                    <div class="flex items-center gap-1.5 bg-white/80 px-2.5 py-1 rounded-lg border border-slate-200">
+                        <span class="text-xs text-slate-600">語速 x</span>
+                        <input type="number" id="quiz-speed-input" min="0.5" max="4" step="0.1" value="1"
+                               onchange="handleCustomSpeedInput(this.value)"
+                               class="w-12 text-center font-black text-xs sm:text-sm text-indigo-700 bg-transparent outline-none">
+                    </div>
+                    <span id="quiz-score-live" class="text-emerald-700">目前得分：0</span>
+                </div>
+                <div class="w-full h-3 bg-white/70 rounded-full overflow-hidden p-0.5 border border-white">
+                    <div id="quiz-progress-bar" class="h-full rounded-full bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 transition-all duration-300" style="width: 10%;"></div>
+                </div>
+            </div>
+
+            <!-- 題目主卡片 -->
+            <div class="glass-panel p-6 sm:p-8 space-y-6">
+                <div class="flex items-start justify-between gap-3">
+                    <div class="space-y-2 flex-1">
+                        <span id="quiz-type-badge" class="inline-block px-3 py-1 rounded-full text-xs font-extrabold bg-purple-100 text-purple-700">例句填空</span>
+                        <h3 id="quiz-question-text" class="text-lg sm:text-2xl font-black text-slate-800 leading-relaxed pt-1">
+                            題目載入中...
+                        </h3>
+                        <p id="quiz-question-sub" class="text-sm text-slate-600 font-medium"></p>
+                    </div>
+                    <button type="button" onclick="speakCurrentQuestion()" title="朗讀英文" class="w-11 h-11 rounded-2xl bg-indigo-50 hover:bg-indigo-100 text-indigo-600 flex items-center justify-center text-xl shadow-sm transition shrink-0">
+                        🔊
+                    </button>
+                </div>
+
+                <!-- A, B, C, D 選項區 -->
+                <div id="quiz-options-container" class="grid grid-cols-1 gap-3">
+                    <!-- 動態生成選項按鈕 -->
+                </div>
+
+                <!-- 即時解答與解析面板 -->
+                <div id="quiz-feedback-box" class="hidden p-4 sm:p-5 rounded-2xl border space-y-2 transition-all">
+                    <div id="quiz-feedback-title" class="font-black text-base sm:text-lg flex items-center gap-2"></div>
+                    <p id="quiz-feedback-detail" class="text-sm text-slate-700 leading-relaxed"></p>
+                </div>
+
+                <!-- 底部控制按鈕 -->
+                <div class="flex items-center justify-between pt-2">
+                    <button type="button" onclick="switchView('setup')" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-slate-500 hover:text-slate-800 hover:bg-white/60 transition">
+                        ✕ 放棄測驗
+                    </button>
+                    <button type="button" id="btn-next-question" onclick="nextQuestion()" class="hidden px-6 py-3.5 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 text-white font-extrabold text-sm sm:text-base shadow-lg hover:opacity-95 transition">
+                        下一題 ➔
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 視圖 4：結算與 100 分榮譽頁面 ==================== -->
+        <section id="view-result" class="hidden max-w-3xl mx-auto space-y-6">
+            <!-- 100 分專屬金色榮譽卡片（滿分時動態顯示） -->
+            <div id="hundred-honor-banner" class="hidden gold-honor-card rounded-3xl p-6 sm:p-8 text-center space-y-3 text-amber-950">
+                <div class="text-4xl sm:text-5xl">👑🏆🎉</div>
+                <h2 class="text-2xl sm:text-3xl font-black tracking-tight">滿分 100 分！金華英語小狀元！</h2>
+                <p class="text-sm sm:text-base font-bold opacity-90" id="honor-speech-text">
+                    太神啦！你完美制霸了金華國中 115 二段英文與英劇公演單字！
+                </p>
+                <button type="button" onclick="playHonorSpeech()" class="mt-2 inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-amber-950 text-amber-100 text-xs sm:text-sm font-extrabold shadow hover:bg-amber-900 transition">
+                    <span>🔊</span> 再聽一次榮譽語音祝福
+                </button>
+            </div>
+
+            <!-- 成績總覽面板 -->
+            <div class="glass-panel p-6 sm:p-8 text-center space-y-6">
+                <div class="space-y-1">
+                    <span class="px-3 py-1 rounded-full bg-indigo-100 text-indigo-700 text-xs font-extrabold">測驗結算報告</span>
+                    <h2 id="result-student-info" class="text-xl sm:text-2xl font-black text-slate-800 pt-2">考生：---</h2>
+                    <p id="result-unit-info" class="text-sm text-slate-600 font-medium">測驗範圍：---</p>
+                </div>
+
+                <div class="flex items-center justify-center gap-6 sm:gap-10 py-2">
+                    <div class="p-4 sm:p-5 rounded-2xl bg-white/75 border border-white min-w-[120px]">
+                        <div class="text-xs font-bold text-slate-500">最終得分</div>
+                        <div id="result-score-number" class="text-4xl sm:text-5xl font-black text-indigo-600 mt-1">0</div>
+                    </div>
+                    <div class="p-4 sm:p-5 rounded-2xl bg-white/75 border border-white min-w-[120px]">
+                        <div class="text-xs font-bold text-slate-500">答對題數</div>
+                        <div id="result-correct-ratio" class="text-2xl sm:text-3xl font-black text-emerald-600 mt-2">0 / 0</div>
+                    </div>
+                </div>
+
+                <!-- 雲端上傳狀態與按鈕 -->
+                <div class="p-4 rounded-2xl bg-white/60 border border-white space-y-3">
+                    <div id="upload-status-text" class="text-sm font-extrabold text-indigo-700">
+                        準備上傳成績至教師雲端後台...
+                    </div>
+                    <div class="flex flex-wrap items-center justify-center gap-3">
+                        <button type="button" id="btn-upload-cloud" onclick="uploadScoreToCloud(true)" class="px-6 py-3.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-extrabold text-sm sm:text-base shadow-lg shadow-emerald-500/25 transition flex items-center gap-2">
+                            <span>☁️</span> 上傳成績至雲端
+                        </button>
+                        <button type="button" onclick="startQuiz()" class="px-5 py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-sm sm:text-base shadow transition">
+                            🔄 再測一次
+                        </button>
+                        <button type="button" onclick="switchView('setup')" class="px-5 py-3.5 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 font-bold text-sm sm:text-base transition">
+                            🏠 返回選課首頁
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 錯題回顧區 -->
+            <div id="wrong-answers-section" class="glass-panel p-6 sm:p-8 space-y-4">
+                <h3 class="text-lg sm:text-xl font-black text-slate-800 flex items-center gap-2">
+                    <span>📝</span> 錯題訂正與解析回顧
+                </h3>
+                <div id="wrong-answers-list" class="space-y-3">
+                    <!-- 動態生成錯題卡片 -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 視圖 5：教師管理後台 ==================== -->
+        <section id="view-teacher" class="hidden space-y-6">
+            <div class="glass-panel p-6 space-y-6">
+                <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200/70 pb-4">
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-black text-slate-800 flex items-center gap-2">
+                            <span>🛡️</span> 教師雲端成績管理後台
+                        </h2>
+                        <p class="text-xs sm:text-sm text-slate-600 mt-1">即時同步所有學生雲端作答紀錄，支援篩選、匯出 Excel (CSV) 與雙通道密碼管理。</p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button type="button" onclick="syncPendingScores()" class="px-3.5 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-800 font-bold text-xs sm:text-sm transition">
+                            🔄 補傳本機暫存 (<span id="pending-count-badge">0</span>)
+                        </button>
+                        <button type="button" onclick="exportScoresCSV()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm shadow transition">
+                            📥 匯出 Excel (CSV)
+                        </button>
+                        <button type="button" onclick="confirmClearAllScores()" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs sm:text-sm shadow transition">
+                            🗑️ 一鍵清空
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 篩選與搜尋工具列 -->
+                <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+                    <input type="text" id="teacher-search-input" oninput="renderTeacherTable()" placeholder="搜尋學生姓名或年級..."
+                           class="sm:col-span-2 px-4 py-2.5 rounded-xl bg-white/85 border border-slate-300 text-sm font-medium outline-none">
+                    <select id="teacher-filter-unit" onchange="renderTeacherTable()" class="px-3.5 py-2.5 rounded-xl bg-white/85 border border-slate-300 text-sm font-bold text-slate-700 outline-none">
+                        <option value="ALL">所有測驗範圍</option>
+                        <option value="ALL_EXAM">二段全範圍總複習</option>
+                        <option value="U3~U4">課本 U3~U4</option>
+                        <option value="U3~R2">課本 U3~R2</option>
+                        <option value="U7~U9">英劇 U7~U9</option>
+                        <option value="U3">U3</option>
+                        <option value="U4">U4</option>
+                        <option value="R2">R2</option>
+                        <option value="U7">英劇 U7</option>
+                        <option value="U8">英劇 U8</option>
+                        <option value="U9">英劇 U9</option>
+                    </select>
+                    <select id="teacher-sort-by" onchange="renderTeacherTable()" class="px-3.5 py-2.5 rounded-xl bg-white/85 border border-slate-300 text-sm font-bold text-slate-700 outline-none">
+                        <option value="time_desc">最新作答優先</option>
+                        <option value="score_desc">分數由高到低</option>
+                        <option value="score_asc">分數由低到高</option>
+                    </select>
+                </div>
+
+                <!-- 成績表格 -->
+                <div class="overflow-x-auto rounded-2xl border border-white/80 bg-white/60">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-slate-800/90 text-white text-xs sm:text-sm">
+                                <th class="p-3.5 font-bold">學生姓名</th>
+                                <th class="p-3.5 font-bold">學歷 / 年級</th>
+                                <th class="p-3.5 font-bold">測驗範圍</th>
+                                <th class="p-3.5 font-bold">題型 / 題數</th>
+                                <th class="p-3.5 font-bold">得分</th>
+                                <th class="p-3.5 font-bold">作答時間</th>
+                                <th class="p-3.5 font-bold text-center">操作</th>
+                            </tr>
+                        </thead>
+                        <tbody id="teacher-scores-tbody" class="divide-y divide-slate-200/70 text-xs sm:text-sm">
+                            <!-- 動態渲染 -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- 雙通道密碼修改區 -->
+                <div class="p-5 rounded-2xl bg-white/70 border border-white space-y-4">
+                    <h3 class="text-base sm:text-lg font-black text-slate-800 flex items-center gap-2">
+                        <span>🔑</span> 雙通道教師管理密碼修改（雲端 + 本機安全雙重同步）
+                    </h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <input type="password" id="old-teacher-pwd" placeholder="輸入目前密碼" class="px-4 py-2.5 rounded-xl bg-white border border-slate-300 text-sm outline-none">
+                        <input type="password" id="new-teacher-pwd" placeholder="輸入新密碼（至少4碼）" class="px-4 py-2.5 rounded-xl bg-white border border-slate-300 text-sm outline-none">
+                        <button type="button" onclick="submitChangePassword()" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-sm shadow transition">
+                            更新管理密碼
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== 教師密碼驗證 Modal ==================== -->
+    <div id="teacher-auth-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="glass-panel bg-white/95 p-6 sm:p-8 max-w-md w-full space-y-5 shadow-2xl">
+            <div class="flex items-center justify-between">
+                <h3 class="text-xl font-black text-slate-800 flex items-center gap-2">
+                    <span>🔐</span> 教師後台身分驗證
+                </h3>
+                <button type="button" onclick="closeTeacherModal()" class="text-slate-400 hover:text-slate-700 font-bold text-lg">✕</button>
+            </div>
+            <p class="text-sm text-slate-600">請輸入教師管理密碼以檢視全班雲端成績與匯出報表。</p>
+            <input type="password" id="teacher-login-input" onkeydown="if(event.key==='Enter') verifyTeacherPassword()" placeholder="請輸入管理密碼"
+                   class="w-full px-4 py-3.5 rounded-xl bg-slate-50 border border-slate-300 focus:border-indigo-500 outline-none font-bold text-slate-800">
+            <div class="flex justify-end gap-2 pt-2">
+                <button type="button" onclick="closeTeacherModal()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm">取消</button>
+                <button type="button" onclick="verifyTeacherPassword()" class="px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-sm shadow">驗證登入</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== 自訂確認對話框 Modal（取代 confirm()） ==================== -->
+    <div id="custom-confirm-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="glass-panel bg-white/95 p-6 max-w-sm w-full space-y-4 shadow-2xl">
+            <h3 id="confirm-modal-title" class="text-lg font-black text-slate-800">確認操作</h3>
+            <p id="confirm-modal-msg" class="text-sm text-slate-600">確定要執行此動作嗎？</p>
+            <div class="flex justify-end gap-2 pt-2">
+                <button type="button" onclick="closeConfirmModal()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm">取消</button>
+                <button type="button" id="confirm-modal-yes-btn" class="px-5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-extrabold text-sm shadow">確定執行</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== 核心邏輯與 Firebase 模組 ==================== -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, getDoc, setDoc, addDoc, deleteDoc, onSnapshot, collection } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // =========================================================================
+        // RULE 1: safeStorage 防護盾（防止 iframe 拋出 SecurityError 導致按鈕凍結）
+        // =========================================================================
+        const memoryFallbackStorage = {};
+        const safeStorage = {
+            getItem(key) {
+                try {
+                    return window.localStorage.getItem(key);
+                } catch (e) {
+                    return Object.prototype.hasOwnProperty.call(memoryFallbackStorage, key) ? memoryFallbackStorage[key] : null;
+                }
+            },
+            setItem(key, value) {
+                try {
+                    window.localStorage.setItem(key, value);
+                } catch (e) {
+                    memoryFallbackStorage[key] = String(value);
+                }
+            },
+            removeItem(key) {
+                try {
+                    window.localStorage.removeItem(key);
+                } catch (e) {
+                    delete memoryFallbackStorage[key];
+                }
+            }
+        };
+        window.safeStorage = safeStorage;
+
+        // =========================================================================
+        // 完整題庫資料庫：整合圖一~圖十「翰林版課本（U3~R2）」+「英劇公演（U7~U9）」
+        // =========================================================================
+        const VOCABULARY_DB = [
+            // ---------- 翰林版 U3 單字與片語（來自課本圖 P.47-58） ----------
+            { id: "u3_01", unit: "U3", tag: "翰林 U3", word: "do homework", match: "doing homework", zh: "做功課", sentence: "My sister was doing homework at 8 p.m. last night.", sentenceZh: "我妹妹昨晚八點正在做功課。" },
+            { id: "u3_02", unit: "U3", tag: "翰林 U3", word: "use the bathroom", zh: "上廁所；使用浴室", sentence: "I often wake up in the middle of the night to use the bathroom.", sentenceZh: "我經常在半夜醒來上廁所。" },
+            { id: "u3_03", unit: "U3", tag: "翰林 U3", word: "kill mosquitos", zh: "打蚊子", sentence: "Mom got up at midnight to kill mosquitos in the bedroom.", sentenceZh: "媽媽半夜起床在臥室裡打蚊子。" },
+            { id: "u3_04", unit: "U3", tag: "翰林 U3", word: "turn on the fan", zh: "打開電風扇", sentence: "It is so hot in the room. Please turn on the fan.", sentenceZh: "房間裡好熱。請打開電風扇。" },
+            { id: "u3_05", unit: "U3", tag: "翰林 U3", word: "do the dishes", match: "doing the dishes", zh: "洗碗盤", sentence: "Mom was doing the dishes at half past twelve.", sentenceZh: "媽媽在十二點半時正在洗碗盤。" },
+            { id: "u3_06", unit: "U3", tag: "翰林 U3", word: "half", zh: "一半；二分之一", sentence: "We waited for half an hour at the bus stop.", sentenceZh: "我們在公車站等了半個小時。" },
+            { id: "u3_07", unit: "U3", tag: "翰林 U3", word: "quarter", zh: "十五分鐘；四分之一", sentence: "What were you doing in the kitchen at a quarter after one?", sentenceZh: "一點十五分的時候你在廚房裡做什麼？" },
+            { id: "u3_08", unit: "U3", tag: "翰林 U3", word: "remember", zh: "記得", sentence: "I was in the kitchen? I don't remember that at all.", sentenceZh: "我在廚房？我完全不記得那件事。" },
+            { id: "u3_09", unit: "U3", tag: "翰林 U3", word: "cool down", zh: "冷靜一下", sentence: "Cool down! I was only drinking water in the kitchen.", sentenceZh: "冷靜一下！我只是在廚房喝水而已。" },
+            { id: "u3_10", unit: "U3", tag: "翰林 U3", word: "take it easy", zh: "放輕鬆；別緊張", sentence: "Take it easy, Kim. The cup was fine when Mom left.", sentenceZh: "放輕鬆，金。媽媽離開時杯子還好好的。" },
+            { id: "u3_11", unit: "U3", tag: "翰林 U3", word: "sleepwalk", match: "sleepwalking", zh: "夢遊", sentence: "Oh no! I was sleepwalking when I broke my favorite cup.", sentenceZh: "喔不！我打破最喜歡的杯子時正在夢遊。" },
+            { id: "u3_12", unit: "U3", tag: "翰林 U3", word: "feed the pets", match: "feeding the pets", zh: "餵寵物", sentence: "Snow was feeding the pets at seven o'clock yesterday morning.", sentenceZh: "白雪昨天早上七點正在餵寵物。" },
+            { id: "u3_13", unit: "U3", tag: "翰林 U3", word: "sweep the floor", match: "sweeping the floor", zh: "掃地", sentence: "Cindy was sweeping the floor before the party started.", sentenceZh: "仙蒂在派對開始前正在掃地。" },
+            { id: "u3_14", unit: "U3", tag: "翰林 U3", word: "fix the drawer", match: "fixing the drawer", zh: "修理抽屜", sentence: "Papa was fixing the drawer with a hammer.", sentenceZh: "爸爸當時正在用鐵鎚修理抽屜。" },
+            { id: "u3_15", unit: "U3", tag: "翰林 U3", word: "mop the stairs", match: "mopping the stairs", zh: "拖樓梯", sentence: "Jack was mopping the stairs carefully so nobody would slip.", sentenceZh: "傑克當時正小心地拖樓梯，以免有人滑倒。" },
+            { id: "u3_16", unit: "U3", tag: "翰林 U3", word: "take out the trash", match: "taking out the trash", zh: "倒垃圾", sentence: "Mr. Hook was taking out the trash when it started to rain.", sentenceZh: "虎克先生正在倒垃圾時，天開始下起雨來。" },
+            { id: "u3_17", unit: "U3", tag: "翰林 U3", word: "wipe the windows", match: "wiping the windows", zh: "擦窗戶", sentence: "Ginger was wiping the windows to make them clean and bright.", sentenceZh: "薑餅人當時正在擦窗戶，好讓窗戶變得乾淨明亮。" },
+            { id: "u3_18", unit: "U3", tag: "翰林 U3", word: "dry one's hair", match: "drying her hair", zh: "吹乾頭髮", sentence: "Zoe was drying her hair after taking a hot shower.", sentenceZh: "柔伊洗完熱水澡後正在吹乾她的頭髮。" },
+            { id: "u3_19", unit: "U3", tag: "翰林 U3", word: "hang the clothes", match: "hanging the clothes", zh: "晾衣服", sentence: "Red was hanging the clothes outside in the sunny yard.", sentenceZh: "小紅帽當時正在陽光普照的院子裡晾衣服。" },
+            { id: "u3_20", unit: "U3", tag: "翰林 U3", word: "dreamcatcher", zh: "捕夢網", sentence: "Her friend Dakota gave her a dreamcatcher to stop bad dreams.", sentenceZh: "她的朋友達科塔送她一個捕夢網來阻止惡夢。" },
+            { id: "u3_21", unit: "U3", tag: "翰林 U3", word: "fall asleep", zh: "睡著", sentence: "After the bad dream, Emma couldn't fall asleep again.", sentenceZh: "做完惡夢後，艾瑪無法再次入睡。" },
+            { id: "u3_22", unit: "U3", tag: "翰林 U3", word: "scared", zh: "害怕的", sentence: "She woke up crying because she was very scared.", sentenceZh: "她哭著醒來，因為她非常害怕。" },
+            { id: "u3_23", unit: "U3", tag: "翰林 U3", word: "however", zh: "然而", sentence: "Her parents gave her some tips. However, nothing worked.", sentenceZh: "她的父母給了她一些訣竅。然而，完全沒有效。" },
+            { id: "u3_24", unit: "U3", tag: "翰林 U3", word: "through", zh: "穿越；從頭到尾", sentence: "The web catches bad dreams, but good ones go through the holes.", sentenceZh: "網子會捕捉惡夢，而好夢會穿過洞口。" },
+            { id: "u3_25", unit: "U3", tag: "翰林 U3", word: "terrible", zh: "糟糕的；可怕的", sentence: "The dreamcatcher finally saved her from terrible nights.", sentenceZh: "捕夢網終於把她從可怕的夜晚中拯救出來。" },
+
+            // ---------- 翰林版 U4 單字與片語（來自課本圖 P.67-80） ----------
+            { id: "u4_01", unit: "U4", tag: "翰林 U4", word: "animal communicator", zh: "寵物溝通師", sentence: "I want to be an animal communicator because I love animals.", sentenceZh: "我想成為一名寵物溝通師，因為我熱愛動物。" },
+            { id: "u4_02", unit: "U4", tag: "翰林 U4", word: "food delivery rider", zh: "外送員", sentence: "The food delivery rider brings hot meals to hungry people.", sentenceZh: "外送員把熱騰騰的餐點送到飢餓的人們手中。" },
+            { id: "u4_03", unit: "U4", tag: "翰林 U4", word: "drone pilot", zh: "無人機操作員", sentence: "Being a drone pilot requires great skill and focus.", sentenceZh: "當一名無人機操作員需要高超的技巧與專注力。" },
+            { id: "u4_04", unit: "U4", tag: "翰林 U4", word: "e-sports player", zh: "電競選手", sentence: "He practices every day to become a top e-sports player.", sentenceZh: "他每天練習，希望能成為頂尖的電競選手。" },
+            { id: "u4_05", unit: "U4", tag: "翰林 U4", word: "lawyer", zh: "律師", sentence: "Cody plans to be a lawyer and fight for people's rights.", sentenceZh: "寇弟計畫成為一名律師，為人們的權利奮戰。" },
+            { id: "u4_06", unit: "U4", tag: "翰林 U4", word: "get butterflies in one's stomach", match: "get butterflies in my stomach", zh: "感到緊張（心裡七上八下）", sentence: "I always get butterflies in my stomach when people watch me sing.", sentenceZh: "當人們看著我唱歌時，我總是感到非常緊張。" },
+            { id: "u4_07", unit: "U4", tag: "翰林 U4", word: "reporter", zh: "記者", sentence: "The reporter interviews famous people on TV every night.", sentenceZh: "那位記者每天晚上在電視上採訪名人。" },
+            { id: "u4_08", unit: "U4", tag: "翰林 U4", word: "mail carrier", zh: "郵差 (= mailman)", sentence: "The mail carrier delivers letters and packages to our neighborhood.", sentenceZh: "郵差把信件和包裹投遞到我們社區。" },
+            { id: "u4_09", unit: "U4", tag: "翰林 U4", word: "dentist", zh: "牙醫", sentence: "Caleb is a dentist. He fixes people's teeth with care.", sentenceZh: "凱勒是一名牙醫。他細心地幫人們治療牙齒。" },
+            { id: "u4_10", unit: "U4", tag: "翰林 U4", word: "factory worker", zh: "工廠作業員", sentence: "She works as a factory worker and makes car parts.", sentenceZh: "她擔任工廠作業員，負責製造汽車零件。" },
+            { id: "u4_11", unit: "U4", tag: "翰林 U4", word: "fisherman", zh: "漁夫", sentence: "The fisherman catches fresh fish at sea early in the morning.", sentenceZh: "漁夫一大早在海上捕撈新鮮的魚。" },
+            { id: "u4_12", unit: "U4", tag: "翰林 U4", word: "secretary", zh: "秘書", sentence: "He is a busy secretary and plans the day for his boss.", sentenceZh: "他是一位忙碌的秘書，負責為老闆規劃一天的行程。" },
+            { id: "u4_13", unit: "U4", tag: "翰林 U4", word: "salesman", zh: "銷售員；業務員", sentence: "The salesman sells useful things to people with a big smile.", sentenceZh: "那位業務員總是帶著燦爛的笑容向人們推銷實用的物品。" },
+            { id: "u4_14", unit: "U4", tag: "翰林 U4", word: "farmer", zh: "農夫", sentence: "He enjoys being a farmer and grows sweet fruit on his farm.", sentenceZh: "他很享受當一名農夫，並在農場裡種植甜美的水果。" },
+            { id: "u4_15", unit: "U4", tag: "翰林 U4", word: "soldier", zh: "士兵", sentence: "The brave soldier fights for his country and protects the people.", sentenceZh: "勇敢的士兵為國家而戰並保護人民。" },
+            { id: "u4_16", unit: "U4", tag: "翰林 U4", word: "truck driver", zh: "卡車司機", sentence: "Ms. Smith is a truck driver. She drives a big truck across the country.", sentenceZh: "史密斯女士是一名卡車司機。她開著大卡車橫越全國。" },
+            { id: "u4_17", unit: "U4", tag: "翰林 U4", word: "successful", zh: "成功的", sentence: "IU is a successful Korean singer with fans all over the world.", sentenceZh: "IU 是一位成功的韓國歌手，在世界各地都有粉絲。" },
+            { id: "u4_18", unit: "U4", tag: "翰林 U4", word: "relative", match: "relatives", zh: "親戚", sentence: "Her relatives didn't believe in her and made fun of her dream.", sentenceZh: "她的親戚不相信她，還取笑她的夢想。" },
+            { id: "u4_19", unit: "U4", tag: "翰林 U4", word: "make fun of", zh: "取笑", sentence: "It is not nice to make fun of other people's dreams.", sentenceZh: "取笑別人的夢想是不禮貌的行為。" },
+            { id: "u4_20", unit: "U4", tag: "翰林 U4", word: "give up", match: "gave up", zh: "放棄", sentence: "Even when things were hard, IU never gave up on singing.", sentenceZh: "即使在情況艱難的時候，IU 也從未放棄唱歌。" },
+            { id: "u4_21", unit: "U4", tag: "翰林 U4", word: "audition", match: "auditions", zh: "試鏡", sentence: "IU went to about twenty auditions before a company signed her.", sentenceZh: "在一家公司與她簽約之前，IU 參加了大約二十場試鏡。" },
+
+            // ---------- 翰林版 R2 複習單元（U3~U4 核心文法與跨課整合） ----------
+            { id: "r2_01", unit: "R2", tag: "翰林 R2", word: "get out of", zh: "擺脫；脫離", sentence: "You can't get out of something because it is still troubling you.", sentenceZh: "你無法擺脫某件事，因為它仍然在困擾著你。" },
+            { id: "r2_02", unit: "R2", tag: "翰林 R2", word: "control", zh: "控制", sentence: "Maybe you are trying to control something, but you can't.", sentenceZh: "也許你正試著控制某件事，但你卻無能為力。" },
+            { id: "r2_03", unit: "R2", tag: "翰林 R2", word: "believe in", zh: "信任；相信⋯的能力", sentence: "Always believe in yourself even when others doubt you.", sentenceZh: "即使別人懷疑你，也要永遠相信自己。" },
+            { id: "r2_04", unit: "R2", tag: "翰林 R2", word: "in need", zh: "在窮困中；需要幫助的", sentence: "IU often gives her money to those in need.", sentenceZh: "IU 經常把她的錢捐給那些需要幫助的人。" },
+            { id: "r2_05", unit: "R2", tag: "翰林 R2", word: "all over", zh: "遍及；到處", sentence: "People all over the world enjoy listening to her wonderful songs.", sentenceZh: "世界各地的人們都喜歡聽她美妙的歌曲。" },
+            { id: "r2_06", unit: "R2", tag: "翰林 R2", word: "keep practicing", zh: "持續練習 (keep + V-ing)", sentence: "Don't worry about making mistakes. Just keep practicing!", sentenceZh: "別擔心犯錯。只要持續練習就對了！" },
+
+            // ---------- 英劇公演 U7 單字（未來視窗 11月） ----------
+            { id: "u7_01", unit: "U7", tag: "英劇 U7", word: "hang", zh: "懸掛；吊", sentence: "Please hang your wet coat by the window to dry.", sentenceZh: "請把你濕掉的外套掛在窗邊晾乾。" },
+            { id: "u7_02", unit: "U7", tag: "英劇 U7", word: "dry", zh: "(使) 晾乾，烘乾 / 乾燥的", sentence: "Make sure the sweater is completely dry before you put it away.", sentenceZh: "收起來之前，請確保毛衣已經完全晾乾。" },
+            { id: "u7_03", unit: "U7", tag: "英劇 U7", word: "turn", zh: "(依次輪到的) 機會", sentence: "It is your turn to wash the dishes tonight.", sentenceZh: "今晚輪到你洗碗了。" },
+            { id: "u7_04", unit: "U7", tag: "英劇 U7", word: "pick up", zh: "領取 (某物)", sentence: "I need to pick up my suit from the dry cleaner's after work.", sentenceZh: "下班後我需要去乾洗店領取我的西裝。" },
+            { id: "u7_05", unit: "U7", tag: "英劇 U7", word: "directions", zh: "指示；說明", sentence: "Always read the washing directions carefully before using the machine.", sentenceZh: "使用洗衣機前，務必仔細閱讀洗滌說明。" },
+            { id: "u7_06", unit: "U7", tag: "英劇 U7", word: "wash", zh: "洗滌；清洗", sentence: "You should wash dark clothes separately from white ones.", sentenceZh: "你應該把深色衣服和白色衣服分開清洗。" },
+            { id: "u7_07", unit: "U7", tag: "英劇 U7", word: "pull out", match: "pulled out", zh: "拉出；拿出；翻出", sentence: "She pulled out the care label inside her new jacket.", sentenceZh: "她把新夾克裡面的洗標翻出來看。" },
+            { id: "u7_08", unit: "U7", tag: "英劇 U7", word: "symbol", zh: "符號；記號", sentence: "What does this triangle symbol on the shirt tag mean?", sentenceZh: "襯衫標籤上的這個三角形符號是什麼意思？" },
+            { id: "u7_09", unit: "U7", tag: "英劇 U7", word: "Do not tumble dry", match: "Do not tumble dry", zh: "勿烘乾", sentence: "This wool sweater says 'Do not tumble dry' on its tag.", sentenceZh: "這件羊毛衣的標籤上寫著「勿烘乾」。" },
+            { id: "u7_10", unit: "U7", tag: "英劇 U7", word: "Hand wash", match: "hand wash", zh: "手洗", sentence: "Silk dresses are delicate, so you must hand wash them in cold water.", sentenceZh: "絲質洋裝很精細，所以你必須用冷水手洗。" },
+            { id: "u7_11", unit: "U7", tag: "英劇 U7", word: "Line dry", match: "line dry", zh: "懸掛晾乾", sentence: "The label tells us to line dry the shirt in the shade.", sentenceZh: "標籤告訴我們要把這件襯衫放在陰涼處懸掛晾乾。" },
+            { id: "u7_12", unit: "U7", tag: "英劇 U7", word: "Dry clean only", match: "Dry clean only", zh: "只可乾洗", sentence: "Look at the tag: 'Dry clean only.' Don't put it in the washing machine!", sentenceZh: "看標籤：「只可乾洗。」千萬別把它丟進洗衣機！" },
+            { id: "u7_13", unit: "U7", tag: "英劇 U7", word: "care label", match: "care label", zh: "洗標", sentence: "Check the care label before you wash a new piece of clothing.", sentenceZh: "清洗新衣服之前，先檢查一下洗標。" },
+
+            // ---------- 英劇公演 U8 單字（未來視窗 11月） ----------
+            { id: "u8_01", unit: "U8", tag: "英劇 U8", word: "ocean", zh: "海洋", sentence: "Plastic trash in the ocean is a serious problem for sea animals.", sentenceZh: "海洋中的塑膠垃圾對海洋動物來說是個嚴重的問題。" },
+            { id: "u8_02", unit: "U8", tag: "英劇 U8", word: "whale", zh: "鯨魚", sentence: "The blue whale is the largest animal living in the ocean.", sentenceZh: "藍鯨是生活在海洋中體型最大的動物。" },
+            { id: "u8_03", unit: "U8", tag: "英劇 U8", word: "break down", match: "break down", zh: "分解", sentence: "It takes hundreds of years for plastic bags to break down in nature.", sentenceZh: "塑膠袋在自然界中需要數百年才能分解。" },
+            { id: "u8_04", unit: "U8", tag: "英劇 U8", word: "形容詞比較級", match: "bigger and heavier than", zh: "形容詞比較級的變化 (er / more...than)", sentence: "A whale is much bigger and heavier than a dolphin.", sentenceZh: "鯨魚比海豚大得多也重得多。" },
+            { id: "u8_05", unit: "U8", tag: "英劇 U8", word: "let out", match: "let out", zh: "釋放；排出", sentence: "Factories should not let out dirty water into the river.", sentenceZh: "工廠不應該將廢水排入河流中。" },
+            { id: "u8_06", unit: "U8", tag: "英劇 U8", word: "eat one's fill", match: "eat their fill", zh: "飽餐一頓", sentence: "The hungry whales swam into the bay to eat their fill of small fish.", sentenceZh: "飢餓的鯨魚游進海灣，飽餐了一頓小魚。" },
+
+            // ---------- 英劇公演 U9 單字（未來視窗 11月） ----------
+            { id: "u9_01", unit: "U9", tag: "英劇 U9", word: "kilometer", match: "kilometers", zh: "公里", sentence: "The national park is about twenty kilometers away from the city.", sentenceZh: "那座國家公園距離城市大約二十公里遠。" },
+            { id: "u9_02", unit: "U9", tag: "英劇 U9", word: "kind", zh: "種類", sentence: "What kind of outdoor activities do you enjoy most?", sentenceZh: "你最喜歡哪一種戶外活動？" },
+            { id: "u9_03", unit: "U9", tag: "英劇 U9", word: "reach", match: "reached", zh: "抵達；到達", sentence: "We finally reached the top of the mountain before sunrise.", sentenceZh: "我們終於在日出前抵達了山頂。" },
+            { id: "u9_04", unit: "U9", tag: "英劇 U9", word: "forest", zh: "林區；森林", sentence: "Many rare birds and wild animals live deep in the forest.", sentenceZh: "許多稀有鳥類和野生動物居住在森林深處。" },
+            { id: "u9_05", unit: "U9", tag: "英劇 U9", word: "greatly", zh: "大幅地", sentence: "The new high-speed train has greatly shortened the travel time.", sentenceZh: "新的高鐵大幅縮短了旅行時間。" },
+            { id: "u9_06", unit: "U9", tag: "英劇 U9", word: "besides", zh: "除 (提到的) 之外", sentence: "Besides hiking, we also went bird-watching in the mountains.", sentenceZh: "除了健行之外，我們也在山裡賞鳥。" },
+            { id: "u9_07", unit: "U9", tag: "英劇 U9", word: "hot spring", match: "hot spring", zh: "溫泉", sentence: "Soaking in a warm hot spring in Beitou feels wonderful in winter.", sentenceZh: "冬天在北投泡暖呼呼的溫泉感覺棒極了。" },
+            { id: "u9_08", unit: "U9", tag: "英劇 U9", word: "stop by", match: "stop by", zh: "順道拜訪", sentence: "Let's stop by the famous night market on our way back to the hotel.", sentenceZh: "回飯店的路上，我們順道去逛逛那座有名的夜市吧。" },
+            { id: "u9_09", unit: "U9", tag: "英劇 U9", word: "can't get enough of sth", match: "can't get enough of it", zh: "對⋯再多都不膩", sentence: "The scenery here is so amazing that tourists can't get enough of it.", sentenceZh: "這裡的風景太美了，遊客們怎麼看都看不膩。" },
+            { id: "u9_10", unit: "U9", tag: "英劇 U9", word: "check out", match: "check out", zh: "去看看", sentence: "You should definitely check out the new art museum this weekend.", sentenceZh: "這個週末你絕對應該去看看那座新的美術館。" },
+            { id: "u9_11", unit: "U9", tag: "英劇 U9", word: "also, too, as well", match: "as well", zh: "「也；此外」的用法", sentence: "She speaks fluent English, and she can speak Japanese as well.", sentenceZh: "她說得一口流利的英語，而且她也會說日語。" },
+            { id: "u9_12", unit: "U9", tag: "英劇 U9", word: "all at once", match: "all at once", zh: "一口氣；一次全部地", sentence: "Don't try to memorize all the new words all at once.", sentenceZh: "不要試圖一口氣把所有新單字全部背起來。" }
+        ];
+
+        // 課本圖一~圖十 課文精華導讀資料庫
+        const READING_PASSAGES = [
+            {
+                unit: "U3-1 Dialogue (P.49-50)",
+                title: "Who Broke My Favorite Cup? 誰打破了我最愛的杯子？",
+                en: "Kim: Someone broke my favorite cup. Mom was doing the dishes at half past twelve, and the cup was fine when she left. Jamie: You were in the kitchen at 2 a.m.! Kim: Oh no! I was sleepwalking when I broke my cup.",
+                zh: "金：有人打破了我最喜歡的杯子。媽媽十二點半在洗碗，她離開時杯子還好好的。潔米：你凌晨兩點在廚房裡！金：喔不！我打破杯子時正在夢遊。"
+            },
+            {
+                unit: "U3-2 Reading (P.56-58)",
+                title: "The Dreamcatcher 捕夢網",
+                en: "After Emma moved to a new city, she had bad dreams almost every night. One day, her friend Dakota gave her a dreamcatcher. 'The web catches the bad dreams, but the good ones go through the holes.' Finally, the dreamcatcher saved her from terrible nights.",
+                zh: "艾瑪搬到新城市後，幾乎每天晚上都做惡夢。有一天，朋友達科塔送她一個捕夢網：「網子會捕捉惡夢，而好夢會穿過洞口。」最後，捕夢網把她從可怕的夜晚中拯救出來。"
+            },
+            {
+                unit: "U4-1 Dialogue (P.69-70)",
+                title: "What Do You Want to Be in the Future? 未來職業夢想",
+                en: "Zac enjoys making videos and hopes to be a famous YouTuber one day. Cody plans to be a lawyer to fight for people's rights. Yuki's dream job is being a singer, though she gets butterflies in her stomach when people watch her.",
+                zh: "柴克喜歡拍影片，希望有一天成為知名的 YouTuber。寇弟計畫當律師為人們爭取權利。雪紀的夢想工作是當歌手，雖然被人注視時她會感到非常緊張。"
+            },
+            {
+                unit: "U4-2 Reading (P.79-80)",
+                title: "IU's Story 永不放棄的歌手 IU",
+                en: "IU found her love for music in junior high school. Her relatives didn't believe in her and made fun of her dream. However, IU didn't give up. She went to about twenty auditions before a company finally signed her in 2007.",
+                zh: "IU 在國中時發現對音樂的熱愛。親戚們不相信她並取笑她的夢想。然而 IU 沒有放棄，她在 2007 年終於被公司簽下前，參加了大約二十場試鏡。"
+            }
+        ];
+
+        // =========================================================================
+        // 核心函數：highlightBlank(sentence, word) 例句挖空與粗體高亮（防載入空白與精準挖空）
+        // =========================================================================
+        function escapeRegexStr(str) {
+            return String(str || "").replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+        }
+
+        function buildTargetRegex(sentence, word, exactMatch) {
+            const candidates = [];
+            // 1. 優先使用題庫指定的精準匹配詞形（處理過去式、進行式、片語代名詞與文法重點）
+            if (exactMatch && String(exactMatch).trim()) {
+                candidates.push(new RegExp(`(${escapeRegexStr(exactMatch.trim())})`, "gi"));
+            }
+            // 2. 完整原字比對（含邊界保護）
+            const safeWord = String(word || "").trim();
+            if (safeWord) {
+                candidates.push(new RegExp(`(\\b${escapeRegexStr(safeWord)}\\b)`, "gi"));
+                candidates.push(new RegExp(`(${escapeRegexStr(safeWord)})`, "gi"));
+                // 3. 智慧處理 one's / sth 片語變化
+                if (safeWord.includes("one's") || safeWord.includes("sth")) {
+                    const smartPattern = escapeRegexStr(safeWord)
+                        .replace(/one's/gi, "(?:my|your|his|her|its|our|their|[a-z]+'s)")
+                        .replace(/sth/gi, "[a-z]+");
+                    candidates.push(new RegExp(`(${smartPattern})`, "gi"));
+                }
+                // 4. 單字詞幹變化容錯（如 plural / -ed / -ing）
+                const tokens = safeWord.split(/\s+/);
+                if (tokens.length === 1 && safeWord.length >= 4 && !/[\u4e00-\u9fa5]/.test(safeWord)) {
+                    const stem = escapeRegexStr(safeWord.slice(0, Math.max(4, safeWord.length - 1)));
+                    candidates.push(new RegExp(`(\\b${stem}[a-zA-Z]*\\b)`, "gi"));
+                }
+            }
+
+            // 測試哪一個 regex 可命中（注意：測試前必重設 lastIndex = 0，避免 g 旗標狀態殘留導致漏挖）
+            for (const rx of candidates) {
+                rx.lastIndex = 0;
+                if (rx.test(sentence)) {
+                    rx.lastIndex = 0;
+                    return rx;
+                }
+            }
+            return null;
+        }
+
+        function highlightBlank(sentence, word, mode = "highlight", exactMatch = "") {
+            const safeSentence = String(sentence || "");
+            const safeWord = String(word || "").trim();
+            if (!safeSentence) return "例句準備中...";
+            if (!safeWord && !exactMatch) return safeSentence;
+
+            const regex = buildTargetRegex(safeSentence, safeWord, exactMatch);
+
+            if (mode === "blank") {
+                if (regex) {
+                    regex.lastIndex = 0;
+                    return safeSentence.replace(regex, `<span class="inline-block px-3 py-0.5 mx-1 border-b-2 border-indigo-600 font-black text-indigo-700 bg-indigo-50/90 rounded">________</span>`);
+                }
+                return `${safeSentence} <span class="inline-block px-2 py-0.5 border-b-2 border-indigo-600 font-black text-indigo-700">(________)</span>`;
+            } else if (mode === "speech_blank") {
+                if (regex) {
+                    regex.lastIndex = 0;
+                    return safeSentence.replace(regex, "____");
+                }
+                return safeSentence;
+            } else {
+                if (regex) {
+                    regex.lastIndex = 0;
+                    return safeSentence.replace(regex, `<strong class="font-black text-indigo-700 bg-indigo-100/80 px-1.5 py-0.5 rounded-md underline decoration-indigo-400 decoration-2">$1</strong>`);
+                }
+                return safeSentence;
+            }
+        }
+        window.highlightBlank = highlightBlank;
+
+        // =========================================================================
+        // 全域應用程式狀態管理 (appState)
+        // =========================================================================
+        const savedRate = parseFloat(safeStorage.getItem("jh_speech_rate"));
+        const appState = {
+            studentName: safeStorage.getItem("jh_student_name") || "",
+            education: safeStorage.getItem("jh_education") || "國中",
+            grade: safeStorage.getItem("jh_grade") || "國2",
+            selectedUnit: "ALL_EXAM",
+            questionCount: 10,
+            questionType: "mixed",
+            speechRate: (!isNaN(savedRate) && savedRate >= 0.5 && savedRate <= 4) ? savedRate : 1.0,
+            instantFeedback: true,
+            quizList: [],
+            currentIndex: 0,
+            score: 0,
+            correctCount: 0,
+            wrongList: [],
+            answeredCurrent: false,
+            firebaseReady: false,
+            currentUser: null,
+            teacherPassword: safeStorage.getItem("jh_teacher_pwd") || "terry0121",
+            isTeacherAuthenticated: false,
+            cloudScores: []
+        };
+        window.appState = appState;
+
+        // =========================================================================
+        // Web Speech API 語音朗讀與 100 分榮譽祝福合成（支援自訂語速 x0.5 ~ x4）
+        // =========================================================================
+        function speakEnglish(text) {
+            try {
+                if (!("speechSynthesis" in window)) return;
+                window.speechSynthesis.cancel();
+                const cleanText = String(text || "").replace(/_{2,}/g, " blank ");
+                const utter = new SpeechSynthesisUtterance(cleanText);
+                utter.lang = "en-US";
+                const rate = Number(appState.speechRate) || 1.0;
+                utter.rate = Math.min(4.0, Math.max(0.5, rate));
+                window.speechSynthesis.speak(utter);
+            } catch (e) {
+                console.warn("Speech synthesis error:", e);
+            }
+        }
+        window.speakEnglish = speakEnglish;
+
+        function setSpeechRate(val) {
+            let num = parseFloat(val);
+            if (isNaN(num)) num = 1.0;
+            if (num < 0.5) {
+                num = 0.5;
+                showToast("語音速度最低為 x0.5，已自動調整為 x0.5", "warning");
+            } else if (num > 4.0) {
+                num = 4.0;
+                showToast("語音速度最高為 x4，已自動調整為 x4", "warning");
+            }
+            num = Math.round(num * 100) / 100;
+            appState.speechRate = num;
+            safeStorage.setItem("jh_speech_rate", String(num));
+
+            // 同步更新所有速度 UI 元件
+            const customInput = document.getElementById("custom-speed-input");
+            const quizInput = document.getElementById("quiz-speed-input");
+            const badgeDisplay = document.getElementById("speed-badge-display");
+            if (customInput) customInput.value = num;
+            if (quizInput) quizInput.value = num;
+            if (badgeDisplay) badgeDisplay.textContent = `x${num}`;
+
+            document.querySelectorAll(".speed-chip").forEach(btn => {
+                const btnSpeed = parseFloat(btn.dataset.speed);
+                btn.classList.toggle("active", Math.abs(btnSpeed - num) < 0.001);
+            });
+        }
+        window.setSpeechRate = setSpeechRate;
+
+        function handleCustomSpeedInput(val) {
+            setSpeechRate(val);
+        }
+        window.handleCustomSpeedInput = handleCustomSpeedInput;
+
+        function testSpeechSpeed() {
+            speakEnglish("Welcome to Jinhua Junior High School English review.");
+        }
+        window.testSpeechSpeed = testSpeechSpeed;
+                        osc.connect(gain);
+                        gain.connect(ctx.destination);
+                        osc.start(now + times[i]);
+                        osc.stop(now + times[i] + 0.36);
+                    });
+                }
+            } catch (e) {
+                console.warn("Audio playback skipped:", e);
+            }
+        }
+        window.playSoundEffect = playSoundEffect;
+
+        // =========================================================================
+        // Web Speech API 語音朗讀與 100 分榮譽祝福合成
+        // =========================================================================
+        function speakEnglish(text) {
+            try {
+                if (!("speechSynthesis" in window)) return;
+                window.speechSynthesis.cancel();
+                const cleanText = String(text || "").replace(/_{2,}/g, " blank ");
+                const utter = new SpeechSynthesisUtterance(cleanText);
+                utter.lang = "en-US";
+                utter.rate = 0.92;
+                window.speechSynthesis.speak(utter);
+            } catch (e) {
+                console.warn("Speech synthesis error:", e);
+            }
+        }
+        window.speakEnglish = speakEnglish;
+
+        function playHonorSpeech() {
+            try {
+                if (!("speechSynthesis" in window)) return;
+                window.speechSynthesis.cancel();
+                const name = appState.studentName || "同學";
+                const msg = `恭喜${name}獲得一百分滿分！太神啦！你完美制霸了金華國中一一五二段英文課本與英劇公演單字，榮獲金華英語小狀元稱號！`;
+                const utter = new SpeechSynthesisUtterance(msg);
+                utter.lang = "zh-TW";
+                utter.rate = 1.0;
+                utter.pitch = 1.08;
+                window.speechSynthesis.speak(utter);
+            } catch (e) {
+                console.warn("Honor speech error:", e);
+            }
+        }
+        window.playHonorSpeech = playHonorSpeech;
+
+        // =========================================================================
+        // UI 通知系統（取代 alert()）
+        // =========================================================================
+        function showToast(message, type = "info") {
+            const container = document.getElementById("toast-container");
+            if (!container) return;
+            const toast = document.createElement("div");
+            const colors = {
+                info: "bg-slate-800/95 text-white border-slate-700",
+                success: "bg-emerald-600/95 text-white border-emerald-500",
+                warning: "bg-amber-600/95 text-white border-amber-500",
+                error: "bg-rose-600/95 text-white border-rose-500"
+            };
+            toast.className = `pointer-events-auto px-4 py-3 rounded-2xl shadow-xl border backdrop-blur-md text-xs sm:text-sm font-bold flex items-center justify-between gap-3 transition-all duration-300 transform translate-y-0 opacity-100 ${colors[type] || colors.info}`;
+            toast.innerHTML = `<span>${message}</span>`;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = "0";
+                toast.style.transform = "translateY(-10px)";
+                setTimeout(() => toast.remove(), 300);
+            }, 3400);
+        }
+        window.showToast = showToast;
+
+        // =========================================================================
+        // Firebase 初始化與雲端防呆自動重連架構（RULE 2, RULE 3, RULE 4, RULE 6）
+        // =========================================================================
+        let db = null;
+        let auth = null;
+        const appId = typeof __app_id !== "undefined" ? __app_id : "jinhua-115-2nd-exam";
+
+        function updateCloudStatusBadge(status, text) {
+            const badge = document.getElementById("cloud-status-badge");
+            if (!badge) return;
+            const dotColor = status === "online" ? "bg-emerald-500" : status === "error" ? "bg-rose-500" : "bg-amber-400 animate-pulse";
+            badge.innerHTML = `<span class="w-2 h-2 rounded-full ${dotColor}"></span>${text}`;
+        }
+
+        async function ensureFirebaseAuth() {
+            if (!auth) return null;
+            if (auth.currentUser) {
+                appState.currentUser = auth.currentUser;
+                return auth.currentUser;
+            }
+            try {
+                if (typeof __initial_auth_token !== "undefined" && __initial_auth_token) {
+                    const cred = await signInWithCustomToken(auth, __initial_auth_token);
+                    appState.currentUser = cred.user;
+                } else {
+                    const cred = await signInAnonymously(auth);
+                    appState.currentUser = cred.user;
+                }
+                return appState.currentUser;
+            } catch (err) {
+                console.warn("Auth retry failed:", err);
+                return null;
+            }
+        }
+
+        async function initFirebaseSystem() {
+            try {
+                if (typeof __firebase_config === "undefined" || !__firebase_config) {
+                    updateCloudStatusBadge("error", "離線本機防護模式");
+                    return;
+                }
+                const firebaseConfig = JSON.parse(__firebase_config);
+                const app = initializeApp(firebaseConfig);
+                auth = getAuth(app);
+                db = getFirestore(app);
+
+                // RULE 4: 模組初始化時先 await signInAnonymously(auth) 登入，再啟動 onSnapshot
+                await ensureFirebaseAuth();
+                appState.firebaseReady = true;
+                updateCloudStatusBadge("online", "雲端防護已連線 ☁️");
+
+                onAuthStateChanged(auth, (user) => {
+                    appState.currentUser = user;
+                });
+
+                // 監聽教師密碼設定（RULE 2 路徑）
+                const configRef = doc(db, "artifacts", appId, "public", "data", "settings", "teacherConfig");
+                onSnapshot(configRef, (snap) => {
+                    if (snap.exists() && snap.data().password) {
+                        appState.teacherPassword = snap.data().password;
+                        safeStorage.setItem("jh_teacher_pwd", appState.teacherPassword);
+                    }
+                }, (err) => {
+                    console.warn("Config listener warning:", err);
+                });
+
+                // 監聽全班雲端成績（RULE 2 路徑 + RULE 3 基礎 collection 抓取後 JS 內存排序）
+                const scoresCol = collection(db, "artifacts", appId, "public", "data", "scores");
+                onSnapshot(scoresCol, (snapshot) => {
+                    const list = [];
+                    snapshot.forEach((docSnap) => {
+                        list.push({ id: docSnap.id, ...docSnap.data() });
+                    });
+                    appState.cloudScores = list;
+                    if (appState.isTeacherAuthenticated) {
+                        renderTeacherTable();
+                    }
+                }, (err) => {
+                    console.warn("Scores listener warning:", err);
+                });
+
+                // 檢查是否有離線暫存成績需要自動補傳
+                await syncPendingScores(true);
+
+            } catch (e) {
+                console.warn("Firebase init fallback:", e);
+                updateCloudStatusBadge("error", "本機暫存備援模式");
+            }
+        }
+
+        // 監聽網路恢復事件，自動補傳暫存成績
+        window.addEventListener("online", () => {
+            showToast("網路已恢復連線，正在自動補傳暫存成績...", "info");
+            syncPendingScores(true);
+        });
+
+        // =========================================================================
+        // RULE 6: 雲端上傳防呆與自動重連機制（Retry Mechanism + Offline Queue）
+        // =========================================================================
+        function saveToPendingQueue(record) {
+            try {
+                const raw = safeStorage.getItem("jh_pending_scores");
+                const queue = raw ? JSON.parse(raw) : [];
+                queue.push(record);
+                safeStorage.setItem("jh_pending_scores", JSON.stringify(queue));
+                updatePendingBadge();
+            } catch (e) {}
+        }
+
+        function updatePendingBadge() {
+            try {
+                const raw = safeStorage.getItem("jh_pending_scores");
+                const queue = raw ? JSON.parse(raw) : [];
+                const badge = document.getElementById("pending-count-badge");
+                if (badge) badge.textContent = queue.length;
+            } catch (e) {}
+        }
+
+        async function writeScoreWithRetry(record) {
+            if (!db) throw new Error("Firestore not initialized");
+            const scoresCol = collection(db, "artifacts", appId, "public", "data", "scores");
+
+            try {
+                // 第一次嘗試寫入
+                const user = await ensureFirebaseAuth();
+                if (!user) throw new Error("Auth not ready");
+                await addDoc(scoresCol, { ...record, uid: user.uid });
+                return true;
+            } catch (firstErr) {
+                // 若寫入失敗或驗證過期，強制重新觸發 signInAnonymously 並自動重試
+                await signInAnonymously(auth);
+                const retryUser = auth.currentUser;
+                if (!retryUser) throw firstErr;
+                await addDoc(scoresCol, { ...record, uid: retryUser.uid });
+                return true;
+            }
+        }
+
+        async function uploadScoreToCloud(isManual = false) {
+            const statusEl = document.getElementById("upload-status-text");
+            const btn = document.getElementById("btn-upload-cloud");
+
+            const record = {
+                studentName: appState.studentName || "未具名同學",
+                education: appState.education,
+                grade: appState.grade,
+                unit: appState.selectedUnit,
+                questionType: appState.questionType,
+                questionCount: appState.quizList.length,
+                correctCount: appState.correctCount,
+                score: appState.score,
+                timestamp: Date.now(),
+                dateStr: new Date().toLocaleString("zh-TW", { hour12: false })
+            };
+
+            if (statusEl) statusEl.innerHTML = `<span class="text-indigo-600 animate-pulse">⏳ 成績上傳雲端中，請稍候...</span>`;
+            if (btn) btn.disabled = true;
+
+            try {
+                if (!navigator.onLine) {
+                    throw new Error("Offline");
+                }
+                await writeScoreWithRetry(record);
+                if (statusEl) statusEl.innerHTML = `<span class="text-emerald-600">✅ 成績已成功同步至教師雲端後台 ☁️</span>`;
+                if (isManual) showToast("成績上傳成功 ☁️", "success");
+            } catch (err) {
+                saveToPendingQueue(record);
+                if (statusEl) {
+                    statusEl.innerHTML = `<span class="text-amber-600">⚠️ 網路不穩或連線逾時，已安全暫存至本機並將於連線後自動補傳！</span>`;
+                }
+                showToast("上傳失敗，已存至本機並嘗試自動重連", "warning");
+            } finally {
+                if (btn) btn.disabled = false;
+            }
+        }
+        window.uploadScoreToCloud = uploadScoreToCloud;
+
+        async function syncPendingScores(silent = false) {
+            updatePendingBadge();
+            try {
+                const raw = safeStorage.getItem("jh_pending_scores");
+                const queue = raw ? JSON.parse(raw) : [];
+                if (!queue.length) {
+                    if (!silent) showToast("目前沒有待補傳的本機暫存成績", "info");
+                    return;
+                }
+                if (!db || !navigator.onLine) {
+                    if (!silent) showToast("目前仍處於離線狀態，無法補傳", "warning");
+                    return;
+                }
+
+                const remaining = [];
+                let successCount = 0;
+                for (const item of queue) {
+                    try {
+                        await writeScoreWithRetry(item);
+                        successCount++;
+                    } catch (e) {
+                        remaining.push(item);
+                    }
+                }
+                safeStorage.setItem("jh_pending_scores", JSON.stringify(remaining));
+                updatePendingBadge();
+                if (successCount > 0) {
+                    showToast(`已成功自動補傳 ${successCount} 筆離線暫存成績 ☁️`, "success");
+                }
+            } catch (e) {}
+        }
+        window.syncPendingScores = syncPendingScores;
+
+        // =========================================================================
+        // 兩階段入口與動態學歷/年級連動邏輯
+        // =========================================================================
+        const GRADE_MAP = {
+            "幼稚園": ["幼幼班", "小班", "中班", "大班"],
+            "國小": ["1年級", "2年級", "3年級", "4年級", "5年級", "6年級"],
+            "國中": ["國1", "國2", "國3"],
+            "高中": ["高1", "高2", "高3"],
+            "大學": ["大1", "大2", "大3"],
+            "大學畢業(不是老師)": ["大學畢業(不是老師)"],
+            "老師": ["老師"]
+        };
+
+        function handleEducationChange() {
+            const eduSelect = document.getElementById("education-level");
+            const gradeSelect = document.getElementById("grade-level");
+            if (!eduSelect || !gradeSelect) return;
+
+            const edu = eduSelect.value;
+            const options = GRADE_MAP[edu] || ["國2"];
+            gradeSelect.innerHTML = options.map(opt => `<option value="${opt}">${opt}</option>`).join("");
+
+            if (edu === "國中" && options.includes("國2")) {
+                gradeSelect.value = "國2";
+            }
+        }
+        window.handleEducationChange = handleEducationChange;
+
+        function goToStep(stepNum) {
+            const p1 = document.getElementById("step-1-panel");
+            const p2 = document.getElementById("step-2-panel");
+            const ind1 = document.getElementById("step-indicator-1");
+            const ind2 = document.getElementById("step-indicator-2");
+
+            if (stepNum === 1) {
+                p1.classList.remove("hidden");
+                p2.classList.add("hidden");
+                ind1.className = "flex items-center gap-2.5 font-extrabold text-sm sm:text-base text-indigo-700 transition";
+                ind1.querySelector("span").className = "w-8 h-8 rounded-full bg-indigo-600 text-white flex items-center justify-center shadow";
+                ind2.className = "flex items-center gap-2.5 font-bold text-sm sm:text-base text-slate-500 transition";
+                ind2.querySelector("span").className = "w-8 h-8 rounded-full bg-slate-200 text-slate-600 flex items-center justify-center";
+            } else {
+                p1.classList.add("hidden");
+                p2.classList.remove("hidden");
+                ind2.className = "flex items-center gap-2.5 font-extrabold text-sm sm:text-base text-indigo-700 transition";
+                ind2.querySelector("span").className = "w-8 h-8 rounded-full bg-indigo-600 text-white flex items-center justify-center shadow";
+                ind1.className = "flex items-center gap-2.5 font-bold text-sm sm:text-base text-emerald-700 transition";
+                ind1.querySelector("span").className = "w-8 h-8 rounded-full bg-emerald-500 text-white flex items-center justify-center shadow";
+            }
+        }
+        window.goToStep = goToStep;
+
+        function completeStep1() {
+            const nameInput = document.getElementById("student-name");
+            const eduSelect = document.getElementById("education-level");
+            const gradeSelect = document.getElementById("grade-level");
+
+            const name = nameInput.value.trim();
+            if (!name) {
+                showToast("請先輸入您的學生姓名喔！", "warning");
+                nameInput.focus();
+                return;
+            }
+
+            appState.studentName = name;
+            appState.education = eduSelect.value;
+            appState.grade = gradeSelect.value;
+
+            safeStorage.setItem("jh_student_name", name);
+            safeStorage.setItem("jh_education", appState.education);
+            safeStorage.setItem("jh_grade", appState.grade);
+
+            const userTag = document.getElementById("current-user-tag");
+            if (userTag) {
+                userTag.textContent = `👤 ${name} (${appState.education}・${appState.grade})`;
+                userTag.classList.remove("hidden");
+            }
+
+            const welcomeText = document.getElementById("step2-welcome-text");
+            if (welcomeText) {
+                welcomeText.textContent = `你好，${name}（${appState.education}・${appState.grade}）！請選擇本次要複習的範圍與題型：`;
+            }
+
+            goToStep(2);
+        }
+        window.completeStep1 = completeStep1;
+
+        // =========================================================================
+        // Step 2 選課按鈕控制（全部掛載至 window 全域物件 - RULE 5）
+        // =========================================================================
+        function selectUnit(unitCode) {
+            appState.selectedUnit = unitCode;
+            document.querySelectorAll(".unit-btn").forEach(btn => {
+                if (btn.dataset.unit === unitCode) {
+                    btn.classList.add("active");
+                } else {
+                    btn.classList.remove("active");
+                }
+            });
+            const labelMap = {
+                "ALL_EXAM": "二段全範圍總複習 (課本 U3~R2 + 英劇 U7~U9)",
+                "U3~R2": "翰林版課本 U3~R2 全範圍",
+                "U7~U9": "英劇公演 未來視窗 U7~U9 全範圍",
+                "U1": "U1 (基礎熱身精選)",
+                "U2": "U2 (進階熱身精選)",
+                "U1~U2": "U1~U2 綜合熱身",
+                "U3": "翰林版 U3 單字與片語",
+                "U4": "翰林版 U4 單字與片語",
+                "U3~U4": "翰林版 U3~U4 雙課合輯",
+                "R2": "翰林版 R2 複習單元",
+                "U5": "U5 (對應英劇 U7)",
+                "U6": "U6 (對應英劇 U8~U9)",
+                "U5~U6": "U5~U6 (對應英劇 U7~U9)",
+                "U1~U6": "U1~U6 全冊總動員"
+            };
+            const badge = document.getElementById("selected-unit-badge");
+            if (badge) badge.textContent = `目前選擇：${labelMap[unitCode] || unitCode}`;
+        }
+        window.selectUnit = selectUnit;
+
+        function setQuestionCount(count) {
+            appState.questionCount = count;
+            const btn10 = document.getElementById("btn-count-10");
+            const btnAll = document.getElementById("btn-count-all");
+            if (btn10) btn10.classList.toggle("active", count === 10);
+            if (btnAll) btnAll.classList.toggle("active", count === "all");
+        }
+        window.setQuestionCount = setQuestionCount;
+
+        function setQuestionType(type) {
+            appState.questionType = type;
+            ["mixed", "cloze", "en2zh", "zh2en", "listening"].forEach(t => {
+                const el = document.getElementById(`btn-type-${t}`);
+                if (el) el.classList.toggle("active", t === type);
+            });
+        }
+        window.setQuestionType = setQuestionType;
+
+        // =========================================================================
+        // 視圖切換控制
+        // =========================================================================
+        function switchView(viewName) {
+            ["setup", "study", "quiz", "result", "teacher"].forEach(v => {
+                const sec = document.getElementById(`view-${v}`);
+                if (sec) sec.classList.toggle("hidden", v !== viewName);
+            });
+            if (viewName === "study") {
+                renderReadingPassages();
+                renderStudyCards();
+            }
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+        window.switchView = switchView;
+
+        // =========================================================================
+        // 單字與課文學習館渲染邏輯
+        // =========================================================================
+        let readingExpanded = true;
+        function toggleReadingSection() {
+            readingExpanded = !readingExpanded;
+            const container = document.getElementById("reading-passages-container");
+            const icon = document.getElementById("reading-toggle-icon");
+            if (container) container.classList.toggle("hidden", !readingExpanded);
+            if (icon) icon.textContent = readingExpanded ? "▼ 收合" : "▶ 展開課文";
+        }
+        window.toggleReadingSection = toggleReadingSection;
+
+        function renderReadingPassages() {
+            const container = document.getElementById("reading-passages-container");
+            if (!container) return;
+            container.innerHTML = READING_PASSAGES.map(p => `
+                <div class="glass-card p-4 space-y-2 border-l-4 border-l-indigo-500">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-700">${p.unit}</span>
+                        <button type="button" onclick="speakEnglish(\`${p.en.replace(/'/g, "\\'")}\`)" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-white hover:bg-indigo-50 text-indigo-600 border border-indigo-100 transition">
+                            🔊 朗讀課文
+                        </button>
+                    </div>
+                    <h4 class="font-extrabold text-slate-800 text-sm sm:text-base">${p.title}</h4>
+                    <p class="text-xs sm:text-sm text-slate-700 leading-relaxed font-medium">${p.en}</p>
+                    <p class="text-xs text-slate-500 leading-relaxed border-t border-slate-200/60 pt-1.5">${p.zh}</p>
+                </div>
+            `).join("");
+        }
+
+        function renderStudyCards() {
+            const grid = document.getElementById("study-cards-grid");
+            if (!grid) return;
+            const keyword = (document.getElementById("study-search-input")?.value || "").trim().toLowerCase();
+            const unitFilter = document.getElementById("study-unit-filter")?.value || "ALL";
+
+            const filtered = VOCABULARY_DB.filter(item => {
+                const matchUnit = unitFilter === "ALL" || item.unit === unitFilter;
+                const matchKw = !keyword ||
+                    item.word.toLowerCase().includes(keyword) ||
+                    item.zh.toLowerCase().includes(keyword) ||
+                    item.sentence.toLowerCase().includes(keyword) ||
+                    item.sentenceZh.toLowerCase().includes(keyword);
+                return matchUnit && matchKw;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `<div class="col-span-full glass-panel p-8 text-center text-slate-500 font-bold">找不到符合「${keyword}」的單字，請嘗試其他關鍵字。</div>`;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(item => `
+                <div class="glass-card p-5 flex flex-col justify-between space-y-3">
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold ${item.unit.startsWith('U7') || item.unit.startsWith('U8') || item.unit.startsWith('U9') ? 'bg-purple-100 text-purple-700' : 'bg-sky-100 text-sky-700'}">
+                                ${item.tag}
+                            </span>
+                            <button type="button" onclick="speakEnglish(\`${item.word.replace(/'/g, "\\'")}\`)" class="w-9 h-9 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-600 flex items-center justify-center transition" title="朗讀單字">
+                                🔊
+                            </button>
+                        </div>
+                        <div>
+                            <h3 class="text-lg sm:text-xl font-black text-slate-800">${item.word}</h3>
+                            <p class="text-sm font-bold text-indigo-700 mt-0.5">${item.zh}</p>
+                        </div>
+                    </div>
+                    <div class="pt-2 border-t border-slate-200/70 space-y-1.5">
+                        <div class="flex items-start justify-between gap-2">
+                            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${highlightBlank(item.sentence, item.word, "highlight", item.match)}</p>
+                            <button type="button" onclick="speakEnglish(\`${item.sentence.replace(/'/g, "\\'")}\`)" class="text-xs text-slate-400 hover:text-indigo-600 shrink-0 pt-0.5" title="朗讀例句">
+                                🔉
+                            </button>
+                        </div>
+                        <p class="text-xs text-slate-500">${item.sentenceZh}</p>
+                    </div>
+                </div>
+            `).join("");
+        }
+        window.renderStudyCards = renderStudyCards;
+
+        // =========================================================================
+        // 測驗出題引擎（支援單位過濾、徹底洗牌、A/B/C/D 選項打亂）
+        // =========================================================================
+        function shuffleArray(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        function getFilteredPoolByUnit(unitCode) {
+            switch (unitCode) {
+                case "U3": return VOCABULARY_DB.filter(v => v.unit === "U3");
+                case "U4": return VOCABULARY_DB.filter(v => v.unit === "U4");
+                case "R2": return VOCABULARY_DB.filter(v => v.unit === "R2");
+                case "U3~U4": return VOCABULARY_DB.filter(v => ["U3", "U4"].includes(v.unit));
+                case "U3~R2": return VOCABULARY_DB.filter(v => ["U3", "U4", "R2"].includes(v.unit));
+                case "U7":
+                case "U5": return VOCABULARY_DB.filter(v => v.unit === "U7");
+                case "U8": return VOCABULARY_DB.filter(v => v.unit === "U8");
+                case "U9": return VOCABULARY_DB.filter(v => v.unit === "U9");
+                case "U6": return VOCABULARY_DB.filter(v => ["U8", "U9"].includes(v.unit));
+                case "U7~U9":
+                case "U5~U6": return VOCABULARY_DB.filter(v => ["U7", "U8", "U9"].includes(v.unit));
+                case "U1": return VOCABULARY_DB.filter(v => v.unit === "U3").slice(0, 12);
+                case "U2": return VOCABULARY_DB.filter(v => v.unit === "U4").slice(0, 12);
+                case "U1~U2": return [...VOCABULARY_DB.filter(v => v.unit === "U3").slice(0, 8), ...VOCABULARY_DB.filter(v => v.unit === "U4").slice(0, 8)];
+                case "U1~U6":
+                case "ALL_EXAM":
+                default:
+                    return [...VOCABULARY_DB];
+            }
+        }
+
+        function buildQuestionItem(vocabItem, forcedType) {
+            const types = ["cloze", "en2zh", "zh2en", "listening"];
+            const qType = forcedType === "mixed" ? types[Math.floor(Math.random() * types.length)] : forcedType;
+
+            // 從全題庫抽取 3 個不重複干擾選項，且在例句填空模式下避開「已出現在例句中的其他單字」
+            const sentenceLower = String(vocabItem.sentence || "").toLowerCase();
+            let candidatePool = VOCABULARY_DB.filter(v => v.id !== vocabItem.id);
+            if (qType === "cloze") {
+                const nonOverlapping = candidatePool.filter(v => {
+                    const wLower = String(v.word || "").toLowerCase();
+                    if (!wLower) return true;
+                    const rx = new RegExp(`\\b${escapeRegexStr(wLower)}\\b`, "i");
+                    return !rx.test(sentenceLower);
+                });
+                if (nonOverlapping.length >= 3) {
+                    candidatePool = nonOverlapping;
+                }
+            }
+            const distractors = shuffleArray(candidatePool).slice(0, 3);
+
+            // 若單字本身含中文（如文法項「形容詞比較級」），語音改讀英文例句或 match 片語
+            const englishAudioTarget = /[\u4e00-\u9fa5]/.test(vocabItem.word)
+                ? (vocabItem.match || vocabItem.sentence)
+                : vocabItem.word;
+
+            if (qType === "listening") {
+                const options = shuffleArray([
+                    { text: vocabItem.zh, isCorrect: true },
+                    ...distractors.map(d => ({ text: d.zh, isCorrect: false }))
+                ]);
+                return {
+                    vocab: vocabItem,
+                    qType: "listening",
+                    typeLabel: "🎧 聽力測驗（不顯示題目）",
+                    promptHtml: `
+                        <div class="flex flex-col sm:flex-row items-center gap-4 p-4 rounded-2xl bg-gradient-to-r from-indigo-50/90 to-purple-50/90 border border-indigo-200/80">
+                            <button type="button" onclick="speakCurrentQuestion()" class="px-5 py-3.5 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:opacity-95 text-white font-extrabold text-sm sm:text-base shadow-md transition flex items-center gap-2 shrink-0">
+                                <span class="text-xl">🔊</span> 點此播放／重聽語音
+                            </button>
+                            <div class="text-xs sm:text-sm text-slate-600 font-bold text-center sm:text-left">
+                                本題為聽力模式，不顯示英文題目文字。<br class="hidden sm:inline">請仔細聆聽發音，選出正確的中文意思！
+                            </div>
+                        </div>
+                    `,
+                    subPrompt: `範圍：${vocabItem.tag} ｜ 可於上方調整語速（目前 x${appState.speechRate}）`,
+                    speakTarget: englishAudioTarget,
+                    options
+                };
+            } else if (qType === "cloze") {
+                const options = shuffleArray([
+                    { text: vocabItem.word, isCorrect: true },
+                    ...distractors.map(d => ({ text: d.word, isCorrect: false }))
+                ]);
+                return {
+                    vocab: vocabItem,
+                    qType: "cloze",
+                    typeLabel: "✍️ 例句填空",
+                    promptHtml: highlightBlank(vocabItem.sentence, vocabItem.word, "blank", vocabItem.match),
+                    subPrompt: `中文提示：${vocabItem.sentenceZh}`,
+                    speakTarget: highlightBlank(vocabItem.sentence, vocabItem.word, "speech_blank", vocabItem.match),
+                    options
+                };
+            } else if (qType === "en2zh") {
+                const options = shuffleArray([
+                    { text: vocabItem.zh, isCorrect: true },
+                    ...distractors.map(d => ({ text: d.zh, isCorrect: false }))
+                ]);
+                return {
+                    vocab: vocabItem,
+                    qType: "en2zh",
+                    typeLabel: "🔤 英翻中測驗",
+                    promptHtml: `<span class="text-indigo-700">${vocabItem.word}</span>`,
+                    subPrompt: `範圍：${vocabItem.tag} ｜ 請選出最符合的中文解釋`,
+                    speakTarget: englishAudioTarget,
+                    options
+                };
+            } else {
+                const options = shuffleArray([
+                    { text: vocabItem.word, isCorrect: true },
+                    ...distractors.map(d => ({ text: d.word, isCorrect: false }))
+                ]);
+                return {
+                    vocab: vocabItem,
+                    qType: "zh2en",
+                    typeLabel: "🇹🇼 中翻英測驗",
+                    promptHtml: `<span class="text-purple-700">${vocabItem.zh}</span>`,
+                    subPrompt: `範圍：${vocabItem.tag} ｜ 請選出對應的英文單字或片語`,
+                    speakTarget: englishAudioTarget,
+                    options
+                };
+            }
+        }
+
+        function startQuiz() {
+            // 若尚未填寫姓名，自動給予預設訪客名稱並提示
+            const nameInput = document.getElementById("student-name");
+            if (nameInput && nameInput.value.trim()) {
+                appState.studentName = nameInput.value.trim();
+            }
+            if (!appState.studentName) {
+                showToast("請先在 Step 1 輸入您的學生姓名再開始測驗！", "warning");
+                switchView("setup");
+                goToStep(1);
+                return;
+            }
+
+            appState.instantFeedback = document.getElementById("instant-feedback-toggle")?.checked ?? true;
+
+            const pool = getFilteredPoolByUnit(appState.selectedUnit);
+            const shuffledPool = shuffleArray(pool);
+            const selectedPool = appState.questionCount === 10 ? shuffledPool.slice(0, Math.min(10, shuffledPool.length)) : shuffledPool;
+
+            appState.quizList = selectedPool.map(item => buildQuestionItem(item, appState.questionType));
+            appState.currentIndex = 0;
+            appState.score = 0;
+            appState.correctCount = 0;
+            appState.wrongList = [];
+            appState.answeredCurrent = false;
+
+            switchView("quiz");
+            renderCurrentQuestion();
+        }
+        window.startQuiz = startQuiz;
+
+        function renderCurrentQuestion() {
+            const total = appState.quizList.length;
+            const idx = appState.currentIndex;
+            const q = appState.quizList[idx];
+            if (!q) return;
+
+            appState.answeredCurrent = false;
+
+            document.getElementById("quiz-progress-text").textContent = `第 ${idx + 1} / ${total} 題`;
+            document.getElementById("quiz-unit-tag").textContent = `範圍：${appState.selectedUnit}`;
+            document.getElementById("quiz-score-live").textContent = `目前得分：${Math.round((appState.correctCount / total) * 100)}`;
+            document.getElementById("quiz-progress-bar").style.width = `${((idx + 1) / total) * 100}%`;
+
+            document.getElementById("quiz-type-badge").textContent = q.typeLabel;
+            document.getElementById("quiz-question-text").innerHTML = q.promptHtml;
+            document.getElementById("quiz-question-sub").textContent = q.subPrompt;
+
+            const feedbackBox = document.getElementById("quiz-feedback-box");
+            feedbackBox.classList.add("hidden");
+            document.getElementById("btn-next-question").classList.add("hidden");
+
+            const labels = ["A", "B", "C", "D"];
+            const optionsContainer = document.getElementById("quiz-options-container");
+            optionsContainer.innerHTML = q.options.map((opt, i) => `
+                <button type="button" onclick="handleAnswerSelect(${i})" id="opt-btn-${i}"
+                        class="w-full text-left p-4 rounded-2xl bg-white/80 hover:bg-white border-2 border-slate-200/90 hover:border-indigo-400 transition flex items-center gap-3.5 group shadow-sm">
+                    <span class="w-8 h-8 rounded-xl bg-slate-100 group-hover:bg-indigo-600 group-hover:text-white font-black text-sm text-slate-700 flex items-center justify-center transition shrink-0">
+                        ${labels[i]}
+                    </span>
+                    <span class="font-bold text-sm sm:text-base text-slate-800">${opt.text}</span>
+                </button>
+            `).join("");
+
+            // 若為聽力測驗題，進入該題時自動播放語音
+            if (q.qType === "listening") {
+                setTimeout(() => speakEnglish(q.speakTarget), 220);
+            }
+        }
+        window.handleAnswerSelect = handleAnswerSelect;
+
+        function nextQuestion() {
+            if (appState.currentIndex + 1 < appState.quizList.length) {
+                appState.currentIndex++;
+                renderCurrentQuestion();
+            } else {
+                finishQuiz();
+            }
+        }
+        window.nextQuestion = nextQuestion;
+
+        // =========================================================================
+        // 測驗結算與 100 分榮譽系統
+        // =========================================================================
+        function finishQuiz() {
+            const total = appState.quizList.length;
+            appState.score = total > 0 ? Math.round((appState.correctCount / total) * 100) : 0;
+
+            switchView("result");
+
+            document.getElementById("result-student-info").textContent = `考生：${appState.studentName}（${appState.education}・${appState.grade}）`;
+            document.getElementById("result-unit-info").textContent = `測驗範圍：${appState.selectedUnit} ｜ 題型模式：${appState.questionType}`;
+            document.getElementById("result-score-number").textContent = appState.score;
+            document.getElementById("result-correct-ratio").textContent = `${appState.correctCount} / ${total}`;
+
+            const honorBanner = document.getElementById("hundred-honor-banner");
+            if (appState.score === 100) {
+                honorBanner.classList.remove("hidden");
+                document.getElementById("honor-speech-text").textContent = `太神啦！${appState.studentName} 完美制霸了金華國中 115 二段英文與英劇公演單字！`;
+                playSoundEffect("fanfare");
+                setTimeout(() => playHonorSpeech(), 500);
+            } else {
+                honorBanner.classList.add("hidden");
+            }
+
+            // 渲染錯題清單
+            const wrongSection = document.getElementById("wrong-answers-section");
+            const wrongListEl = document.getElementById("wrong-answers-list");
+            if (appState.wrongList.length === 0) {
+                wrongSection.classList.add("hidden");
+            } else {
+                wrongSection.classList.remove("hidden");
+                wrongListEl.innerHTML = appState.wrongList.map((w, i) => `
+                    <div class="glass-card p-4 border-l-4 border-l-rose-500 space-y-1.5">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <span class="font-black text-base text-slate-800">${i + 1}. ${w.word} <span class="text-sm font-bold text-indigo-700">(${w.zh})</span></span>
+                            <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-700">你的作答：${w.userAnswer}</span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-slate-700">${highlightBlank(w.sentence, w.word, "highlight", w.match)}</p>
+                        <p class="text-xs text-slate-500">${w.sentenceZh}</p>
+                    </div>
+                `).join("");
+            }
+
+            // 自動觸發雲端上傳（含防呆重連與離線暫存）
+            uploadScoreToCloud(false);
+        }
+
+        // =========================================================================
+        // 教師管理後台（密碼驗證、RULE 3 內存篩選排序、匯出 UTF-8 BOM CSV、雙通道改密碼）
+        // =========================================================================
+        function openTeacherModal() {
+            if (appState.isTeacherAuthenticated) {
+                switchView("teacher");
+                renderTeacherTable();
+                updatePendingBadge();
+                return;
+            }
+            const modal = document.getElementById("teacher-auth-modal");
+            const input = document.getElementById("teacher-login-input");
+            if (modal) modal.classList.remove("hidden");
+            if (input) {
+                input.value = "";
+                setTimeout(() => input.focus(), 100);
+            }
+        }
+        window.openTeacherModal = openTeacherModal;
+
+        function closeTeacherModal() {
+            const modal = document.getElementById("teacher-auth-modal");
+            if (modal) modal.classList.add("hidden");
+        }
+        window.closeTeacherModal = closeTeacherModal;
+
+        function verifyTeacherPassword() {
+            const input = document.getElementById("teacher-login-input");
+            const pwd = input ? input.value.trim() : "";
+            const currentValidPwd = appState.teacherPassword || safeStorage.getItem("jh_teacher_pwd") || "terry0121";
+
+            if (pwd === currentValidPwd) {
+                appState.isTeacherAuthenticated = true;
+                closeTeacherModal();
+                switchView("teacher");
+                renderTeacherTable();
+                updatePendingBadge();
+                showToast("教師身分驗證成功！歡迎進入管理後台", "success");
+            } else {
+                showToast("管理密碼錯誤，請重新確認！", "error");
+            }
+        }
+        window.verifyTeacherPassword = verifyTeacherPassword;
+
+        function getFilteredSortedScores() {
+            const kw = (document.getElementById("teacher-search-input")?.value || "").trim().toLowerCase();
+            const unitFilter = document.getElementById("teacher-filter-unit")?.value || "ALL";
+            const sortBy = document.getElementById("teacher-sort-by")?.value || "time_desc";
+
+            // RULE 3: 全部在前端 JS 內存完成過濾與排序
+            let data = [...appState.cloudScores];
+
+            if (kw) {
+                data = data.filter(item =>
+                    String(item.studentName || "").toLowerCase().includes(kw) ||
+                    String(item.grade || "").toLowerCase().includes(kw) ||
+                    String(item.education || "").toLowerCase().includes(kw)
+                );
+            }
+            if (unitFilter !== "ALL") {
+                data = data.filter(item => item.unit === unitFilter);
+            }
+
+            data.sort((a, b) => {
+                if (sortBy === "score_desc") return (b.score || 0) - (a.score || 0);
+                if (sortBy === "score_asc") return (a.score || 0) - (b.score || 0);
+                return (b.timestamp || 0) - (a.timestamp || 0);
+            });
+
+            return data;
+        }
+
+        function renderTeacherTable() {
+            const tbody = document.getElementById("teacher-scores-tbody");
+            if (!tbody) return;
+            const rows = getFilteredSortedScores();
+
+            if (rows.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="7" class="p-8 text-center text-slate-500 font-bold">目前尚無符合條件的雲端學生作答紀錄</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = rows.map(r => `
+                <tr class="hover:bg-white/70 transition">
+                    <td class="p-3.5 font-extrabold text-slate-800">${r.studentName || "---"}</td>
+                    <td class="p-3.5 text-slate-600">${r.education || ""}・${r.grade || ""}</td>
+                    <td class="p-3.5"><span class="px-2 py-0.5 rounded-lg bg-indigo-100 text-indigo-700 font-bold text-xs">${r.unit || ""}</span></td>
+                    <td class="p-3.5 text-slate-600">${r.questionType || ""} (${r.correctCount || 0}/${r.questionCount || 0})</td>
+                    <td class="p-3.5 font-black ${r.score === 100 ? 'text-amber-600 text-base' : r.score >= 60 ? 'text-emerald-600' : 'text-rose-600'}">
+                        ${r.score ?? 0} 分 ${r.score === 100 ? '👑' : ''}
+                    </td>
+                    <td class="p-3.5 text-xs text-slate-500">${r.dateStr || ""}</td>
+                    <td class="p-3.5 text-center">
+                        <button type="button" onclick="deleteSingleScore('${r.id}')" class="px-2.5 py-1 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-700 font-bold text-xs transition">
+                            刪除
+                        </button>
+                    </td>
+                </tr>
+            `).join("");
+        }
+        window.renderTeacherTable = renderTeacherTable;
+
+        async function deleteSingleScore(docId) {
+            if (!docId || !db) return;
+            try {
+                await ensureFirebaseAuth();
+                await deleteDoc(doc(db, "artifacts", appId, "public", "data", "scores", docId));
+                showToast("已刪除該筆學生紀錄", "success");
+            } catch (e) {
+                showToast("刪除失敗，請檢查網路連線", "error");
+            }
+        }
+        window.deleteSingleScore = deleteSingleScore;
+
+        // 自訂確認 Modal（取代 confirm()）
+        let pendingConfirmCallback = null;
+        function openConfirmModal(title, msg, onConfirm) {
+            document.getElementById("confirm-modal-title").textContent = title;
+            document.getElementById("confirm-modal-msg").textContent = msg;
+            pendingConfirmCallback = onConfirm;
+            document.getElementById("custom-confirm-modal").classList.remove("hidden");
+        }
+        function closeConfirmModal() {
+            document.getElementById("custom-confirm-modal").classList.add("hidden");
+            pendingConfirmCallback = null;
+        }
+        window.closeConfirmModal = closeConfirmModal;
+
+        document.getElementById("confirm-modal-yes-btn")?.addEventListener("click", async () => {
+            const cb = pendingConfirmCallback;
+            closeConfirmModal();
+            if (typeof cb === "function") await cb();
+        });
+
+        function confirmClearAllScores() {
+            openConfirmModal(
+                "⚠️ 一鍵清空所有雲端成績",
+                `確定要刪除目前雲端上的全部 ${appState.cloudScores.length} 筆學生成績嗎？此動作無法復原！`,
+                async () => {
+                    if (!db) return;
+                    try {
+                        await ensureFirebaseAuth();
+                        const targets = [...appState.cloudScores];
+                        for (const item of targets) {
+                            await deleteDoc(doc(db, "artifacts", appId, "public", "data", "scores", item.id));
+                        }
+                        showToast("已一鍵清空所有雲端成績紀錄", "success");
+                    } catch (e) {
+                        showToast("清空過程發生連線異常，請重試", "error");
+                    }
+                }
+            );
+        }
+        window.confirmClearAllScores = confirmClearAllScores;
+
+        function exportScoresCSV() {
+            const rows = getFilteredSortedScores();
+            if (rows.length === 0) {
+                showToast("目前沒有可匯出的成績資料", "warning");
+                return;
+            }
+            const headers = ["學生姓名", "學歷", "年級", "測驗範圍", "題型", "答對題數", "總題數", "得分", "作答時間"];
+            const csvLines = [
+                headers.join(","),
+                ...rows.map(r => [
+                    `"${(r.studentName || "").replace(/"/g, '""')}"`,
+                    `"${(r.education || "").replace(/"/g, '""')}"`,
+                    `"${(r.grade || "").replace(/"/g, '""')}"`,
+                    `"${(r.unit || "").replace(/"/g, '""')}"`,
+                    `"${(r.questionType || "").replace(/"/g, '""')}"`,
+                    r.correctCount || 0,
+                    r.questionCount || 0,
+                    r.score || 0,
+                    `"${(r.dateStr || "").replace(/"/g, '""')}"`
+                ].join(","))
+            ];
+            // 加入 UTF-8 BOM 確保 Excel 開啟中文不亂碼
+            const blob = new Blob(["\uFEFF" + csvLines.join("\n")], { type: "text/csv;charset=utf-8;" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = `金華國中115二段複習成績_${new Date().toISOString().slice(0, 10)}.csv`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast("Excel (CSV) 報表已成功匯出下載！", "success");
+        }
+        window.exportScoresCSV = exportScoresCSV;
+
+        // 雙通道密碼修改（雲端 Firestore + 本機 safeStorage + 自動重連）
+        async function submitChangePassword() {
+            const oldInput = document.getElementById("old-teacher-pwd");
+            const newInput = document.getElementById("new-teacher-pwd");
+            const oldPwd = oldInput ? oldInput.value.trim() : "";
+            const newPwd = newInput ? newInput.value.trim() : "";
+
+            if (oldPwd !== appState.teacherPassword) {
+                showToast("舊密碼輸入錯誤！", "error");
+                return;
+            }
+            if (newPwd.length < 4) {
+                showToast("新密碼長度至少需 4 個字元！", "warning");
+                return;
+            }
+
+            // 通道 1：立即寫入本機安全儲存
+            appState.teacherPassword = newPwd;
+            safeStorage.setItem("jh_teacher_pwd", newPwd);
+
+            // 通道 2：寫入雲端 settings/teacherConfig（含自動重連機制）
+            try {
+                if (!db) throw new Error("No DB");
+                const configRef = doc(db, "artifacts", appId, "public", "data", "settings", "teacherConfig");
+                try {
+                    await ensureFirebaseAuth();
+                    await setDoc(configRef, { password: newPwd, updatedAt: Date.now() }, { merge: true });
+                } catch (firstErr) {
+                    await signInAnonymously(auth);
+                    await setDoc(configRef, { password: newPwd, updatedAt: Date.now() }, { merge: true });
+                }
+                showToast("雙通道密碼更新成功（雲端 + 本機已同步）！", "success");
+            } catch (err) {
+                showToast("本機密碼已更新，但雲端同步延遲，將於連線後更新", "warning");
+            }
+
+            if (oldInput) oldInput.value = "";
+            if (newInput) newInput.value = "";
+        }
+        window.submitChangePassword = submitChangePassword;
+
+        // =========================================================================
+        // 頁面初始化啟動
+        // =========================================================================
+        window.addEventListener("DOMContentLoaded", () => {
+            // 還原先前儲存的個人資料
+            const nameInput = document.getElementById("student-name");
+            const eduSelect = document.getElementById("education-level");
+            if (nameInput && appState.studentName) nameInput.value = appState.studentName;
+            if (eduSelect && appState.education) eduSelect.value = appState.education;
+
+            handleEducationChange();
+
+            const gradeSelect = document.getElementById("grade-level");
+            if (gradeSelect && appState.grade) {
+                const exists = Array.from(gradeSelect.options).some(o => o.value === appState.grade);
+                if (exists) gradeSelect.value = appState.grade;
+            }
+
+            updatePendingBadge();
+            setSpeechRate(appState.speechRate);
+            initFirebaseSystem();
+        });
+    </script>
+</body>
+</html>
